@@ -22,6 +22,7 @@ from openpyxl.utils import get_column_letter
 from kb_catalog import CURATED_KB
 from kb_literature_mined import LITERATURE_MINED_KB
 from kb_denovo import DENOVO_KB
+from kb_cases import CASES_BY_ID
 from geom3d import build_3d_data
 
 ALL_KB = CURATED_KB + LITERATURE_MINED_KB + DENOVO_KB
@@ -183,6 +184,8 @@ def enrich_kb():
         entry.setdefault("is_frontier", False)
         entry.setdefault("is_denovo", False)
         entry.setdefault("reference", "Meanwell J. Med. Chem. / 经典药化文献")
+        assert item["id"] in CASES_BY_ID, f"Missing success/failure case for {item['id']}"
+        entry["success_case"], entry["failure_case"] = CASES_BY_ID[item["id"]]
         entry["delta_mw"] = round(p_repl["MW"] - p_orig["MW"], 1)
         entry["delta_clogp"] = round(p_repl["cLogP"] - p_orig["cLogP"], 2)
         entry["delta_tpsa"] = round(p_repl["TPSA"] - p_orig["TPSA"], 1)
@@ -202,7 +205,7 @@ def export_kb_csv(entries, path: Path):
         "id", "category", "source_type", "original_name", "original_smiles",
         "replacement_name", "replacement_smiles", "goals",
         "delta_mw", "delta_clogp", "delta_tpsa", "delta_hbd", "delta_hba", "delta_fsp3",
-        "pka_note", "exit_vector", "sa_difficulty", "pros", "cons", "drug_case", "reference"
+        "pka_note", "exit_vector", "sa_difficulty", "pros", "cons", "success_case", "failure_case", "reference"
     ]
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -222,7 +225,7 @@ def export_kb_xlsx(entries, path: Path):
     headers = [
         "编号", "大类", "来源类型", "原官能团", "原片段 SMILES", "等排体替换", "替换片段 SMILES",
         "适用优化目标", "ΔMW", "ΔcLogP", "ΔTPSA", "ΔHBD", "ΔHBA", "ΔFsp³",
-        "pKa 说明", "3D 出口向量 / 几何", "合成难度", "核心优势", "风险与 Trade-off", "经典药物 / MMP 案例", "文献出处"
+        "pKa 说明", "3D 出口向量 / 几何", "合成难度", "核心优势", "风险与 Trade-off", "✅ 成功案例", "❌ 失败 / 失灵案例", "文献出处"
     ]
     header_fill = PatternFill("solid", fgColor="1E3A5F")
     header_font = Font(name="Arial", size=10, bold=True, color="FFFFFF")
@@ -257,7 +260,8 @@ def export_kb_xlsx(entries, path: Path):
             e["id"], e["category"], src_label, e["original_name"], e["original_smiles"],
             e["replacement_name"], e["replacement_smiles"], " | ".join(e["goals"]),
             e["delta_mw"], e["delta_clogp"], e["delta_tpsa"], e["delta_hbd"], e["delta_hba"], e["delta_fsp3"],
-            e["pka_note"], e["exit_vector"], e["sa_difficulty"], e["pros"], e["cons"], e["drug_case"], e["reference"]
+            e["pka_note"], e["exit_vector"], e["sa_difficulty"], e["pros"], e["cons"],
+            e["success_case"], e["failure_case"], e["reference"]
         ]
         ws.append(vals)
         cat_fill = PatternFill("solid", fgColor=cat_color_map.get(e["category"], "FFFFFF"))
@@ -287,9 +291,13 @@ def export_kb_xlsx(entries, path: Path):
                     cell.fill = PatternFill("solid", fgColor="FEE2E2")
             if col_idx == 14 and e["delta_fsp3"] >= 0.2:
                 cell.fill = PatternFill("solid", fgColor="EDE9FE")
-        ws.row_dimensions[row_idx].height = 46
+            if col_idx == 20:
+                cell.fill = PatternFill("solid", fgColor="F0FDF4")
+            if col_idx == 21:
+                cell.fill = PatternFill("solid", fgColor="FFF1F2")
+        ws.row_dimensions[row_idx].height = 54
 
-    widths = [10, 22, 12, 20, 20, 26, 24, 28, 8, 9, 9, 7, 7, 8, 26, 32, 9, 38, 38, 38, 34]
+    widths = [10, 22, 12, 20, 20, 26, 24, 28, 8, 9, 9, 7, 7, 8, 26, 32, 9, 36, 36, 40, 40, 32]
     for i, w in enumerate(widths, start=1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "C2"
@@ -382,15 +390,15 @@ def export_kb_md(entries, path: Path):
     for cat, items in by_cat.items():
         lines.append(f"### {cat}（{len(items)} 组）")
         lines.append("")
-        lines.append("| 编号 | 原基团 → 等排体 | 替换 SMILES | 优化目标 | ΔcLogP | ΔTPSA | ΔHBD | ΔFsp³ | pKa / 几何要点 | 合成 | 经典案例与文献出处 |")
-        lines.append("| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- | :---: | :--- |")
+        lines.append("| 编号 | 原基团 → 等排体 | 替换 SMILES | 优化目标 | ΔcLogP | ΔTPSA | ΔFsp³ | ✅ 成功案例 | ❌ 失败 / 失灵案例 | 文献出处 |")
+        lines.append("| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |")
         for e in items:
             goals = "、".join(e["goals"])
             badge = "💡 " if e["is_denovo"] else ("🔥 " if e["is_frontier"] else "")
             lines.append(
                 f"| `{e['id']}` | {badge}{e['original_name']} → **{e['replacement_name']}** | `{e['replacement_smiles']}` | {goals} | "
-                f"{e['delta_clogp']:+.2f} | {e['delta_tpsa']:+.1f} | {e['delta_hbd']:+d} | {e['delta_fsp3']:+.3f} | "
-                f"{e['pka_note']}；{e['exit_vector']} | {e['sa_difficulty']} | {e['drug_case']}（*{e['reference']}*） |"
+                f"{e['delta_clogp']:+.2f} | {e['delta_tpsa']:+.1f} | {e['delta_fsp3']:+.3f} | "
+                f"{e['success_case']} | {e['failure_case']} | *{e['reference']}* |"
             )
         lines.append("")
 

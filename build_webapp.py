@@ -322,6 +322,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: var(--text-muted);
     border-radius: 0 6px 6px 0;
   }
+  .case-success {
+    background: #f0fdf4;
+    border-left: 3px solid #16a34a;
+    padding: 6px 9px;
+    font-size: 11.8px;
+    color: #14532d;
+    border-radius: 0 6px 6px 0;
+  }
+  .case-failure {
+    background: #fff1f2;
+    border-left: 3px solid #e11d48;
+    padding: 6px 9px;
+    font-size: 11.8px;
+    color: #881337;
+    border-radius: 0 6px 6px 0;
+  }
   .note-drawer {
     margin-top: 4px;
     background: #f0fdf4;
@@ -873,7 +889,8 @@ function getFilteredKB() {
       const hay = [
         item.id, item.category, item.original_name, item.replacement_name,
         item.original_smiles, item.replacement_smiles, item.pros, item.cons,
-        item.drug_case, item.pka_note, item.exit_vector, item.reference || '', note, ...item.goals
+        item.success_case || '', item.failure_case || '', item.drug_case || '',
+        item.pka_note, item.exit_vector, item.reference || '', note, ...item.goals
       ].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
@@ -964,10 +981,9 @@ function renderCards() {
           <div class="meta-line"><strong>3D 出口向量：</strong>${item.exit_vector}</div>
           <div class="tradeoff-box pros-box"><strong>优势：</strong>${item.pros}</div>
           <div class="tradeoff-box cons-box"><strong>风险 / Trade-off：</strong>${item.cons}</div>
-          <div class="case-box">
-            <div><strong>经典案例：</strong>${item.drug_case}</div>
-            <div style="margin-top:2px;font-size:11px;color:#64748b;"><strong>文献出处：</strong>${item.reference || '经典药化文献'}</div>
-          </div>
+          <div class="case-success"><strong>✅ 成功案例：</strong>${item.success_case || item.drug_case}</div>
+          <div class="case-failure"><strong>❌ 失败 / 失灵案例：</strong>${item.failure_case || item.cons}</div>
+          <div style="font-size:11px;color:#64748b;padding:0 2px;"><strong>📚 文献出处：</strong>${item.reference || '经典药化文献'}</div>
           ${noteOpen || hasNote ? `
             <div class="note-drawer">
               <div style="font-size:11.5px;font-weight:700;color:#065f46;margin-bottom:4px;">📝 团队内部 SAR 笔记（自动保存至本地）</div>
@@ -1274,7 +1290,8 @@ function openCompareModal() {
     ['合成难度', x => `<span class="sa-tag sa-${x.sa_difficulty}">${x.sa_difficulty}</span>`],
     ['核心优势', x => x.pros],
     ['风险 / Trade-off', x => x.cons],
-    ['经典案例', x => x.drug_case],
+    ['✅ 成功案例', x => `<span style="color:#14532d">${x.success_case || x.drug_case}</span>`],
+    ['❌ 失败 / 失灵案例', x => `<span style="color:#881337">${x.failure_case || x.cons}</span>`],
     ['文献出处', x => x.reference || '经典药化文献'],
   ];
   document.getElementById('compareModalBody').innerHTML = `
@@ -1555,7 +1572,7 @@ document.getElementById('resetFiltersBtn').addEventListener('click', () => {
 
 document.getElementById('exportFilteredKbBtn').addEventListener('click', () => {
   const list = getFilteredKB();
-  const headers = ['id', 'category', 'original_name', 'original_smiles', 'replacement_name', 'replacement_smiles', 'delta_mw', 'delta_clogp', 'delta_tpsa', 'delta_hbd', 'delta_hba', 'delta_fsp3', 'sa_difficulty', 'pka_note', 'exit_vector', 'pros', 'cons', 'drug_case', 'reference'];
+  const headers = ['id', 'category', 'original_name', 'original_smiles', 'replacement_name', 'replacement_smiles', 'delta_mw', 'delta_clogp', 'delta_tpsa', 'delta_hbd', 'delta_hba', 'delta_fsp3', 'sa_difficulty', 'pka_note', 'exit_vector', 'pros', 'cons', 'success_case', 'failure_case', 'reference'];
   const lines = [headers.join(',')];
   list.forEach(item => lines.push(headers.map(h => `"${String(item[h] ?? '').replace(/"/g, '""')}"`).join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
