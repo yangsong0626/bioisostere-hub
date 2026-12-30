@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*_raw.csv
+hub_data.json
