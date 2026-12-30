@@ -532,7 +532,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="header-top">
     <div class="brand">
       <h1>🧪 药化生物电子等排体工作台 v2.0 · Bioisostere Hub</h1>
-      <p>163 组等排体全库 · 3D 出口向量叠合 · 场景预设与砌块查货 · 本地 RDKit 实时 SMILES 枚举 &amp; SDF 导出</p>
+      <p>176 组等排体全库（含 20 组理论化学/药化原创）· 3D 出口向量叠合 · 场景预设与砌块查货 · 本地 RDKit 实时 SMILES 枚举 &amp; SDF 导出</p>
     </div>
     <div class="header-stats" id="headerStats"></div>
   </div>

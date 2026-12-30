@@ -2,7 +2,7 @@
 
 面向药物化学（Medicinal Chemistry）人员打造的**生物电子等排体速查库、3D 出口向量叠合与先导化合物实时枚举工作台**。
 
-- **163 组生物电子等排体 · 16 大药化母核家族**（112 组经典药化 + 44 组 🔥 2020–2025 前沿文献挖掘 + 7 组 💡 AI 原创 De Novo 概念提案）
+- **176 组生物电子等排体 · 16 大药化母核家族**（112 组经典药化 + 44 组 🔥 2020–2025 前沿文献挖掘 + 20 组 💡 药化/有机/理论化学 AI 原创 De Novo 概念提案）
 - **100% 离线可用的交互式单页应用**（`index.html`，内嵌 RDKit 渲染的 2D SVG 与 ETKDGv3 + MMFF94 3D 构象）
 - **本地 RDKit 实时枚举引擎**（`server.py`：粘贴任意先导分子 SMILES $\to$ 实时生成候选分子 + PAINS/Brenk 结构警示 + 一键导出 `.SDF` / `.CSV`）
 - **结构化知识库导出**：提供 `bioisostere_kb.xlsx`（3 工作表）、`bioisostere_kb.csv`（UTF-8 BOM）、`bioisostere_kb.md`（Notion/Wiki 友好）
