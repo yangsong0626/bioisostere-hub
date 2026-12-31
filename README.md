@@ -3,6 +3,7 @@
 面向药物化学（Medicinal Chemistry）人员打造的**生物电子等排体速查库、3D 出口向量叠合与先导化合物实时枚举工作台**。
 
 - **176 组生物电子等排体 · 16 大药化母核家族**（112 组经典药化 + 44 组 🔥 2020–2025 前沿文献挖掘 + 20 组 💡 药化/有机/理论化学 AI 原创 De Novo 概念提案）
+- **每条都带证据等级与可点开的 DOI**（A 一手文献 / B 综述锚定 / C 存疑 / D 概念提案）；全部书目信息由 Crossref 解析，仓库里不手写一个卷期号
 - **100% 离线可用的交互式单页应用**（`index.html`，内嵌 RDKit 渲染的 2D SVG 与 ETKDGv3 + MMFF94 3D 构象）
 - **本地 RDKit 实时枚举引擎**（`server.py`：粘贴任意先导分子 SMILES $\to$ 实时生成候选分子 + PAINS/Brenk 结构警示 + 一键导出 `.SDF` / `.CSV`）
 - **结构化知识库导出**：提供 `bioisostere_kb.xlsx`（3 工作表）、`bioisostere_kb.csv`（UTF-8 BOM）、`bioisostere_kb.md`（Notion/Wiki 友好）
@@ -30,6 +31,15 @@ python3 server.py
 ```
 然后在浏览器访问：`http://127.0.0.1:8765`
 
+### 方式三：从源码重建全套产物
+```bash
+python3 verify_refs.py    # 1. 把每个 DOI 拿到 Crossref 复核
+python3 build_hub.py      # 2. 重算 Δ 性质 / 3D 构象，导出 csv / xlsx / md
+python3 build_webapp.py   # 3. 打包 index.html
+```
+三个脚本的输出都落在仓库目录内，clone 下来即可重建（v2.0 的构建脚本把 `BASE_DIR`
+写死在作者机器的一个 scratch 路径上，别人跑不通）。
+
 ---
 
 ## 📂 目录结构
@@ -42,12 +52,95 @@ python3 server.py
 | `bioisostere_kb.csv` / `.md` | CSV（UTF-8 BOM）与 Markdown 版知识库 |
 | `kb_catalog.py` | 112 组经典药化生物电子等排体数据源 |
 | `kb_literature_mined.py` | 44 组前沿文献挖掘数据源（*Nature*, *Nat. Commun.*, *Angew. Chem.*, *J. Med. Chem.* 等） |
-| `kb_denovo.py` | 7 组 AI 原创概念级提案（De Novo，待实验验证） |
+| `kb_denovo.py` | 20 组 AI 原创概念级提案（De Novo，待实验验证） |
+| `references.py` | **引文登记表 + 证据分级**：每条引文只存 DOI，书目信息一律不手写 |
+| `verify_refs.py` | **把每个 DOI 拿到 Crossref 复核**，解析出作者/期刊/年卷页写入 `references_resolved.json` |
+| `test_kb.py` | 回归测试：封端正确性、SMILES 可解析、CSV 里每个 Δ 都能复算、证据等级完整 |
 | `geom3d.py` | RDKit ETKDGv3 + MMFF94 3D 构象生成与出口向量刚体对齐模块 |
 | `build_hub.py` / `build_webapp.py` | 一键重新校验 SMILES、计算 Δ 性质与 3D 坐标、打包全套知识库与 `index.html` |
 
 ---
 
+## 🧾 证据分级（v2.1 新增）
+
+**这个库里「算出来的」和「说出来的」不是一回事，卡片上分开标。**
+
+| 等级 | 条目数 | 含义 |
+| :---: | ---: | :--- |
+| **A** | 8 | 一手文献直接报道该等排体的合成/物性/SAR，DOI 已用 Crossref 复核 |
+| **B** | 127 | 权威综述收录该家族，但本库未锚定到报道它的一手文献 |
+| **C** | 21 | 原引文无法复核，或指向的是**另一个化学结构** —— 用之前请自己查 |
+| **D** | 20 | de novo 概念提案，无文献、未经实验验证 |
+
+### 为什么要做这件事
+
+v2.0 的引文层经不起核查，具体是三类问题：
+
+1. **112 条出处是自动填充的占位符。** `build_hub.py` 曾对所有未标注条目
+   `setdefault("reference", "Meanwell J. Med. Chem. / 经典药化文献")`，UI 却把它渲染在
+   「📚 文献出处」下面——等于给 112 个从未建立出处的条目断言了出处。
+2. **精确到卷期页、能被核验的引文只有 3 条，其中 2 条文章号是错的：**
+   - `FLAT-13` 引 *Nat. Commun.* **2023, 14, 2418** → 实为 **14, 5608**（[10.1038/s41467-023-41298-3](https://doi.org/10.1038/s41467-023-41298-3)）
+   - `FLAT-14` 引 *Angew. Chem. Int. Ed.* **2023, 62, e202305022** → 实为 **e202304246**（[10.1002/anie.202304246](https://doi.org/10.1002/anie.202304246)）
+   - `FLAT-11` 的 *Nature* 2022, 611, 721–726 ✅ 正确
+3. **`FLAT-19` 的引文属于另一个骨架。** 它引的 *Chem. Sci.* 2023 那篇
+   （[Denisenko et al.](https://doi.org/10.1039/d3sc05121h)）报道的是 1,2-双环[2.1.1]**己烷** (BCHex)，
+   不是本行的双环[3.1.1]**庚烷** (BCHep)。该行已降为 C 级并在卡片上写明。
+
+### 怎么保证不再出错
+
+`references.py` **只存 DOI**；作者、期刊、年、卷、页全部由 `verify_refs.py` 从 Crossref 解析。
+没人手写书目信息，也就没人能写错卷期号。手写的书目会悄悄腐烂，DOI 要么解析得到要么解析不到。
+
+```bash
+python3 verify_refs.py           # 解析 + 复核，写入 references_resolved.json
+python3 verify_refs.py --check   # 只复核：与缓存不一致就退出码非 0（可接 CI）
+python3 verify_refs.py --offline # 无网络时只校验登记表自身一致性
+```
+
+---
+
+## 🐛 v2.1 修正的计算错误：封端把 R 基封成了碳自由基
+
+证据层核查过程中顺带发现的，比引文问题更严重，因为它影响的是**算出来的数**。
+
+`cap_fragment()` 的 docstring 写的是「把哑原子替换成甲基」，实际没做到：
+
+```python
+atom.SetAtomicNum(6)      # 哑原子 -> 碳
+atom.SetIsotope(0)        # 然后就没了
+```
+
+`[1*]` / `[2*]` 这种**方括号**哑原子在 RDKit 里带 `noImplicit=True`，所以只改原子序数得到的是
+`[C]` —— 一个**不带任何氢的裸碳自由基**，不是 CH₃。而裸写的 `*` 恰好会补上氢，
+所以所有单连接点条目（用 `*` 的）看起来都是对的——这正是它一直没被发现的原因。
+
+受影响范围（176 行中）：
+
+| 指标 | 受影响行数 | 最大偏差 |
+| :--- | ---: | ---: |
+| ΔcLogP | 57 | **0.71 log 单位** |
+| ΔFsp³ | 52 | **0.334** |
+| 3D 出口向量间距 | 52 | **0.95 Å** |
+| ΔMW | 5 | 0.10 |
+| ΔTPSA | 0 | — |
+
+几个符号都翻了的例子：`KET-04` 亚砜 ΔcLogP 从 `+0.10` 变成 `-0.61`；
+`KET-05` 磺酰亚胺从 `+0.39` 变成 `-0.31`；`LINK-02` 醚氧从 `-0.46` 变成 `-1.16`。
+
+`geom3d.py` 的 3D 构象生成有**同一个**错误，所以出口向量叠合视图里那些连接子和
+1,2-/1,4-取代环，此前是按自由基物种做的 ETKDGv3 + MMFF94 嵌入
+（MMFF 根本无法对裸碳赋类型，会掉到 UFF）。两处都已修正。
+
+`test_kb.py` 把这个错误钉死了：回滚修复后 6 项检查里有 3 项立刻失败。
+
+```bash
+python3 test_kb.py
+```
+
+---
+
 ## 🔬 科学免责声明
-- 知识库中所有 $\Delta c\log P$、$\Delta \text{TPSA}$、$\Delta F\text{sp}^3$ 与 3D 出口向量间距均基于 RDKit 在匹配模型骨架上计算所得，实际分子效应具有靶点与上下文依赖性。
+- 知识库中所有 $\Delta c\log P$、$\Delta \text{TPSA}$、$\Delta F\text{sp}^3$ 与 3D 出口向量间距均基于 RDKit 在匹配模型骨架上计算所得（176/176 条 SMILES 可解析、Δ 值可完全复算），实际分子效应具有靶点与上下文依赖性。
+- **`pros` / `cons` / `success_case` / `failure_case` / `pka_note` 为模型批量生成的叙述，未逐条核对一手文献**，其中的具体数字（倍数、Å²、%）不应直接引用。卡片上用虚线框 + ⚠️ 标出。它们作为**假设**有用，作为**数据**不可用。
 - 第 16 类（`💡 AI原创概念提案`）为基于物理有机第一性原理的 de novo 设计构想，投入合成前建议完成 DFT 计算与化学/代谢稳定性验证。

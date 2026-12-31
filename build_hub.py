@@ -8,6 +8,8 @@ Build the Comprehensive MedChem Bioisostere Hub (110+ curated bioisosteres):
 3. Data bundle (hub_data.json) for the offline interactive web app (index.html)
 """
 
+from __future__ import annotations
+
 import csv
 import json
 from collections import Counter
@@ -24,11 +26,27 @@ from kb_literature_mined import LITERATURE_MINED_KB
 from kb_denovo import DENOVO_KB
 from kb_cases import CASES_BY_ID
 from geom3d import build_3d_data
+from references import NARRATIVE_DISCLAIMER, TIERS, evidence_for
 
 ALL_KB = CURATED_KB + LITERATURE_MINED_KB + DENOVO_KB
 
-BASE_DIR = Path("/Users/songyang/.gemini/antigravity/scratch/bioisostere-hub")
-BASE_DIR.mkdir(parents=True, exist_ok=True)
+# Outputs land next to this script, inside the repo, so a fresh clone rebuilds.
+BASE_DIR = Path(__file__).resolve().parent
+RESOLVED_REFS = BASE_DIR / "references_resolved.json"
+
+
+def load_resolved_refs() -> dict:
+    """Crossref-resolved bibliography written by verify_refs.py."""
+    if not RESOLVED_REFS.exists():
+        raise SystemExit(
+            f"{RESOLVED_REFS.name} is missing.\n"
+            "Run `python3 verify_refs.py` first: it resolves every DOI in "
+            "references.py against Crossref so no bibliographic detail is hand-typed."
+        )
+    return json.loads(RESOLVED_REFS.read_text(encoding="utf-8"))
+
+
+REFS = load_resolved_refs()
 
 
 def mol_to_svg(smiles: str, width: int = 180, height: int = 115) -> str:
@@ -81,6 +99,15 @@ def cap_fragment(frag_smiles: str) -> str:
         if atom.GetAtomicNum() == 0:
             atom.SetAtomicNum(6)
             atom.SetIsotope(0)
+            # A bracketed dummy ([1*], [2*]) parses with noImplicit=True, so
+            # SetAtomicNum alone yields a bare `[C]` with ZERO hydrogens -- a
+            # carbon radical, not the methyl this function promises. Plain `*`
+            # happens to pick up its hydrogens, so single-attachment fragments
+            # looked fine while every [1*]/[2*] linker and 1,2-/1,4-ring row was
+            # capped as a radical. That skewed ΔcLogP by up to 0.71 log units
+            # and ΔFsp³ by up to 0.33 across 57 and 52 rows respectively.
+            atom.SetNoImplicit(False)
+            atom.SetNumExplicitHs(0)
     capped = rw.GetMol()
     Chem.SanitizeMol(capped)
     return Chem.MolToSmiles(capped)
@@ -183,7 +210,29 @@ def enrich_kb():
         entry = dict(item)
         entry.setdefault("is_frontier", False)
         entry.setdefault("is_denovo", False)
-        entry.setdefault("reference", "Meanwell J. Med. Chem. / 经典药化文献")
+
+        # --- Evidence layer -------------------------------------------------
+        # No placeholder default here. A row either carries citations resolved
+        # from a DOI, or it is explicitly marked as unanchored (tier C/D).
+        # The old `setdefault("reference", "Meanwell J. Med. Chem. / 经典药化文献")`
+        # asserted provenance for 112 rows that had none.
+        source_type = "AI原创概念" if entry["is_denovo"] else (
+            "前沿文献挖掘" if entry["is_frontier"] else "经典药化")
+        ev = evidence_for(item["id"], source_type)
+        cites = [REFS[k] for k in ev["citation_keys"]]
+        entry["evidence_tier"] = ev["tier"]
+        entry["evidence_label"] = TIERS[ev["tier"]]["label"]
+        entry["evidence_note"] = ev["note"] or ""
+        entry["citations"] = [
+            {"citation": c["citation"], "title": c["title"], "doi": c["doi"],
+             "url": c["url"], "kind": c["kind"]}
+            for c in cites
+        ]
+        entry["doi"] = "; ".join(c["doi"] for c in cites)
+        entry["reference"] = "; ".join(c["citation"] for c in cites) or "（本库未锚定可复核文献）"
+        if entry["evidence_tier"] == "A" and not cites:
+            raise AssertionError(f"{item['id']} is tier A with no resolved citation")
+
         assert item["id"] in CASES_BY_ID, f"Missing success/failure case for {item['id']}"
         entry["success_case"], entry["failure_case"] = CASES_BY_ID[item["id"]]
         entry["delta_mw"] = round(p_repl["MW"] - p_orig["MW"], 1)
@@ -205,7 +254,8 @@ def export_kb_csv(entries, path: Path):
         "id", "category", "source_type", "original_name", "original_smiles",
         "replacement_name", "replacement_smiles", "goals",
         "delta_mw", "delta_clogp", "delta_tpsa", "delta_hbd", "delta_hba", "delta_fsp3",
-        "pka_note", "exit_vector", "sa_difficulty", "pros", "cons", "success_case", "failure_case", "reference"
+        "pka_note", "exit_vector", "sa_difficulty", "pros", "cons", "success_case", "failure_case",
+        "evidence_tier", "evidence_label", "doi", "reference", "evidence_note",
     ]
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -225,7 +275,8 @@ def export_kb_xlsx(entries, path: Path):
     headers = [
         "编号", "大类", "来源类型", "原官能团", "原片段 SMILES", "等排体替换", "替换片段 SMILES",
         "适用优化目标", "ΔMW", "ΔcLogP", "ΔTPSA", "ΔHBD", "ΔHBA", "ΔFsp³",
-        "pKa 说明", "3D 出口向量 / 几何", "合成难度", "核心优势", "风险与 Trade-off", "✅ 成功案例", "❌ 失败 / 失灵案例", "文献出处"
+        "pKa 说明", "3D 出口向量 / 几何", "合成难度", "核心优势", "风险与 Trade-off", "✅ 成功案例", "❌ 失败 / 失灵案例",
+        "证据等级", "DOI", "文献出处（Crossref 已核）", "证据说明"
     ]
     header_fill = PatternFill("solid", fgColor="1E3A5F")
     header_font = Font(name="Arial", size=10, bold=True, color="FFFFFF")
@@ -261,7 +312,8 @@ def export_kb_xlsx(entries, path: Path):
             e["replacement_name"], e["replacement_smiles"], " | ".join(e["goals"]),
             e["delta_mw"], e["delta_clogp"], e["delta_tpsa"], e["delta_hbd"], e["delta_hba"], e["delta_fsp3"],
             e["pka_note"], e["exit_vector"], e["sa_difficulty"], e["pros"], e["cons"],
-            e["success_case"], e["failure_case"], e["reference"]
+            e["success_case"], e["failure_case"],
+            f'{e["evidence_tier"]} · {e["evidence_label"]}', e["doi"], e["reference"], e["evidence_note"]
         ]
         ws.append(vals)
         cat_fill = PatternFill("solid", fgColor=cat_color_map.get(e["category"], "FFFFFF"))
@@ -371,6 +423,21 @@ def export_kb_md(entries, path: Path):
         "",
         "> 涵盖经典与现代药化生物电子等排体（参考 Meanwell *J. Med. Chem.*、Lovering 逃离平面、Mykhailiuk 3D 苯环等排体、Carreira 氧杂环丁烷/螺环策略）。所有 $\\Delta$ 理化性质均由 RDKit 在匹配模型骨架上实时计算验证。",
         "",
+        "## 〇、怎么读这张表：证据分级",
+        "",
+        "**结构式与所有 $\\Delta$ 性质是 RDKit 实算的，可信。文献出处与成败案例不是同一回事，请按等级读。**",
+        "",
+        "| 等级 | 含义 | 说明 |",
+        "| :---: | :--- | :--- |",
+    ] + [
+        f"| **{t}** | {TIERS[t]['label']} | {TIERS[t]['desc']} |" for t in ("A", "B", "C", "D")
+    ] + [
+        "",
+        f"⁑ {NARRATIVE_DISCLAIMER}",
+        "",
+        "所有 A/B 级引文的作者、期刊、年卷页均由 `verify_refs.py` 从 Crossref 按 DOI 解析，"
+        "本仓库不手写任何书目信息。跑 `python3 verify_refs.py` 可随时复核。",
+        "",
         "## 一、按优化目标速查矩阵",
         "",
         "| 优化目标 | 推荐替换策略 | 注意事项 / Trade-off |",
@@ -390,52 +457,88 @@ def export_kb_md(entries, path: Path):
     for cat, items in by_cat.items():
         lines.append(f"### {cat}（{len(items)} 组）")
         lines.append("")
-        lines.append("| 编号 | 原基团 → 等排体 | 替换 SMILES | 优化目标 | ΔcLogP | ΔTPSA | ΔFsp³ | ✅ 成功案例 | ❌ 失败 / 失灵案例 | 文献出处 |")
-        lines.append("| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |")
+        lines.append("| 编号 | 原基团 → 等排体 | 替换 SMILES | 优化目标 | ΔcLogP | ΔTPSA | ΔFsp³ | 证据 | ✅ 成功案例⁑ | ❌ 失败案例⁑ | 文献出处（DOI 已核） |")
+        lines.append("| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :---: | :--- | :--- | :--- |")
         for e in items:
             goals = "、".join(e["goals"])
             badge = "💡 " if e["is_denovo"] else ("🔥 " if e["is_frontier"] else "")
+            cite = "；".join(
+                f"[{c['citation']}]({c['url']})" for c in e["citations"]
+            ) or "—（本库未锚定可复核文献）"
             lines.append(
                 f"| `{e['id']}` | {badge}{e['original_name']} → **{e['replacement_name']}** | `{e['replacement_smiles']}` | {goals} | "
-                f"{e['delta_clogp']:+.2f} | {e['delta_tpsa']:+.1f} | {e['delta_fsp3']:+.3f} | "
-                f"{e['success_case']} | {e['failure_case']} | *{e['reference']}* |"
+                f"{e['delta_clogp']:+.2f} | {e['delta_tpsa']:+.1f} | {e['delta_fsp3']:+.3f} | **{e['evidence_tier']}** | "
+                f"{e['success_case']} | {e['failure_case']} | {cite} |"
             )
         lines.append("")
 
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def load_demo_rows(name: str, raw_csv: Path) -> list[dict]:
+    """Rows for one lead demo.
+
+    Prefers the (gitignored) enumerator output; falls back to the committed
+    `lead_enumeration_summary.csv` so a fresh clone can rebuild without first
+    re-running the enumerator.
+    """
+    if raw_csv.exists():
+        with open(raw_csv, "r", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    summary = BASE_DIR / "lead_enumeration_summary.csv"
+    if not summary.exists():
+        raise SystemExit(
+            f"Neither {raw_csv.name} nor {summary.name} is present; cannot build lead demos."
+        )
+    prefix = name.upper() + "-"
+    rows = []
+    with open(summary, "r", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            if not row["analog_id"].startswith(prefix):
+                continue
+            rows.append({
+                "smiles": row["smiles"],
+                "category": row["category"],
+                "replacement": row["target_fragment"],
+                "source_fragment": row["source_fragment"],
+                "target_fragment": row["target_fragment"],
+                "rationale": row["rationale"],
+            })
+    if not rows:
+        raise SystemExit(f"No rows for lead {name!r} in {summary.name}.")
+    return rows
+
+
 def process_lead_demo(name: str, title: str, description: str, parent_smiles: str, raw_csv: Path):
     parent_props = calc_props(parent_smiles)
     parent_svg = mol_to_svg(parent_smiles, 240, 145)
     analogs = []
-    with open(raw_csv, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for idx, row in enumerate(reader, start=1):
-            smi = row["smiles"]
-            props = calc_props(smi)
-            analogs.append({
-                "id": f"{name.upper()}-{idx:02d}",
-                "smiles": smi,
-                "category": row["category"],
-                "replacement": row["replacement"],
-                "source_fragment": row["source_fragment"],
-                "target_fragment": row["target_fragment"],
-                "rationale": row["rationale"],
-                "MW": props["MW"],
-                "cLogP": props["cLogP"],
-                "TPSA": props["TPSA"],
-                "HBD": props["HBD"],
-                "HBA": props["HBA"],
-                "Fsp3": props["Fsp3"],
-                "QED": props["QED"],
-                "delta_mw": round(props["MW"] - parent_props["MW"], 2),
-                "delta_clogp": round(props["cLogP"] - parent_props["cLogP"], 2),
-                "delta_tpsa": round(props["TPSA"] - parent_props["TPSA"], 2),
-                "delta_fsp3": round(props["Fsp3"] - parent_props["Fsp3"], 3),
-                "delta_qed": round(props["QED"] - parent_props["QED"], 3),
-                "svg": mol_to_svg(smi, 225, 135),
-            })
+    for idx, row in enumerate(load_demo_rows(name, raw_csv), start=1):
+        smi = row["smiles"]
+        props = calc_props(smi)
+        analogs.append({
+            "id": f"{name.upper()}-{idx:02d}",
+            "smiles": smi,
+            "category": row["category"],
+            "replacement": row["replacement"],
+            "source_fragment": row["source_fragment"],
+            "target_fragment": row["target_fragment"],
+            "rationale": row["rationale"],
+            "MW": props["MW"],
+            "cLogP": props["cLogP"],
+            "TPSA": props["TPSA"],
+            "HBD": props["HBD"],
+            "HBA": props["HBA"],
+            "Fsp3": props["Fsp3"],
+            "QED": props["QED"],
+            "delta_mw": round(props["MW"] - parent_props["MW"], 2),
+            "delta_clogp": round(props["cLogP"] - parent_props["cLogP"], 2),
+            "delta_tpsa": round(props["TPSA"] - parent_props["TPSA"], 2),
+            "delta_fsp3": round(props["Fsp3"] - parent_props["Fsp3"], 3),
+            "delta_qed": round(props["QED"] - parent_props["QED"], 3),
+            "svg": mol_to_svg(smi, 225, 135),
+        })
     return {
         "key": name,
         "title": title,
