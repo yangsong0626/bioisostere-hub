@@ -31,6 +31,19 @@ python3 server.py
 ```
 然后在浏览器访问：`http://127.0.0.1:8765`
 
+> **先确认你用的是哪个 `python3`。** 很多 macOS / Linux 机器上 PATH 里的 `python3`
+> （`/usr/bin/python3`、Homebrew、pyenv shim）**没有装 rdkit**，而 conda 环境里的那个有。
+> 本仓库所有脚本都需要 rdkit，跑之前先确认：
+>
+> ```bash
+> python3 -c "import rdkit; print(rdkit.__version__)"
+> ```
+>
+> 报 `ModuleNotFoundError` 就显式指定那个装了 rdkit 的解释器，例如
+> `~/opt/anaconda3/bin/python3 server.py`。
+> 另外**不要加 `-I`**：它会把脚本所在目录从 `sys.path` 里摘掉，于是
+> `import references` 这类同目录导入会失败。
+
 ### 方式三：从源码重建全套产物
 ```bash
 python3 verify_refs.py    # 1. 把每个 DOI 拿到 Crossref 复核
