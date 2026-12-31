@@ -253,6 +253,111 @@ CITATIONS = {
         "kind": "primary",
         "note": "3-羟基环丁烯-1,2-二酮（方酸）作为羧酸等排体",
     },
+    # --- 2026 swarm pass: acidic / phosphate -------------------------------
+    "alle2023": {"doi": "10.1016/j.bmcl.2023.129363", "kind": "primary",
+                 "note": "含氟羧酸等排体的构效-性质关系；HFIP 与双CHF2甲醇的配对实测"},
+    "wang2024": {"doi": "10.1002/anie.202410699", "kind": "primary",
+                 "note": "FSO2NCO 双击：羧酸→N-酰基磺酰胺，96 孔板建库（方法学，无性质配对）"},
+    "wilding2021": {"doi": "10.1016/j.bmcl.2021.128050", "kind": "primary",
+                    "note": "次膦酸三肽 ERAP1 抑制剂，立体选择性路线"},
+    "zhuang2022": {"doi": "10.1039/d2cc01783k", "kind": "primary",
+                   "note": "次膦酸作四面体过渡态模拟：TTLL 聚甘氨酸化酶"},
+    "datta2025": {"doi": "10.1039/d5cc00348b", "kind": "primary",
+                  "note": "siRNA 5'-乙烯基膦酸：E 可以 Z 不行，6'-同系物令两者等效"},
+    "brickute2021": {"doi": "10.1039/d1ra00205h", "kind": "primary",
+                     "note": "5'-方酸单酯作磷酸等排体；进得去但扣不住"},
+    "berney2021": {"doi": "10.1016/j.bmc.2021.116369", "kind": "primary",
+                   "note": "硫代方酰胺抑制锌依赖核酸酶 SNM1A，系列最强"},
+    "kiani2025": {"doi": "10.1002/cbic.202400938", "kind": "primary",
+                  "note": "L-OMT 结合 SHP2 C-SH2，而 F2Pmp（PHOS-01）在同位点完全失效"},
+    "borhade2015": {"doi": "10.1002/cmdc.201402497", "kind": "primary",
+                    "note": "酰基磺酰亚胺酰胺：实测 pKa 5.9-7.6 的羧酸等排体"},
+
+    # --- 2026 swarm pass: amide / ester / ketone ---------------------------
+    "kang2023": {"doi": "10.1039/d2ra06988a", "kind": "primary",
+                 "note": "N-氰基亚砜亚胺作非经典酰胺等排体：氢键受体升级（NMR + FT-IR）"},
+    "rahman2024": {"doi": "10.1021/acsmedchemlett.4c00009", "kind": "primary",
+                   "note": "咪唑作酰胺等排体：唯一保住供体的那一个；A50 7.0→2.0 µM"},
+    "kim2025": {"doi": "10.1002/asia.202500925", "kind": "primary",
+                "note": "神经酰胺配对 1,4/1,5-三氮唑：读出靶点要反式还是顺式"},
+    "lampkin2021": {"doi": "10.1021/acs.joc.1c02373", "kind": "primary",
+                    "note": "硫代酰胺骨架修饰的氢键与几何效应量化"},
+    "verma2018": {"doi": "10.1039/c7sc04671e", "kind": "primary",
+                  "note": "硫代酰胺大环：血清 t½ 36 h vs 西仑吉肽 12 h"},
+    "fiore2022": {"doi": "10.1039/d1cb00229e", "kind": "primary",
+                  "note": "硫代酰胺进 β-发夹的结构后果是位点依赖的（硫代酰胺的限制来源）"},
+    "tan2025": {"doi": "10.1038/s41557-024-01730-7", "kind": "primary",
+                "note": "催化二氟卡宾插入环氧 → α,α-二氟氧杂环丁烷（等排性主张基于计算）"},
+    "zhang2022": {"doi": "10.1002/chem.202200280", "kind": "primary",
+                  "note": "X-H 直接 gem-二氟烯基化：曲美布汀酯羰基定点替换"},
+    "finkbeiner2020": {"doi": "10.1021/acs.jmedchem.0c00407", "kind": "review",
+                       "note": "氧化膦的药化视角（Perspective，含含磷伊马替尼配对数据）"},
+    "ecker2022": {"doi": "10.1021/acsmedchemlett.2c00114", "kind": "primary",
+                  "note": "默克全库配对分子对实测 EPSA：若干常用酰胺等排体「几乎没有好处」"},
+
+    # --- 2026 swarm pass: metabolic blockers / F pKa tuning ----------------
+    "wu2021": {"doi": "10.1021/acs.accounts.1c00252", "kind": "review",
+               "note": "二氟甲硫基化试剂工具箱（Account）；SCF2H 是亲脂性氢键供体"},
+    "rodriguez2020": {"doi": "10.1021/acs.jmedchem.0c00909", "kind": "primary",
+                      "note": "γ-分泌酶调节剂 RO7101556：三氟乙氧基作非常规苯环等排体"},
+    "johnson2020": {"doi": "10.1021/acs.jmedchem.9b01877", "kind": "review",
+                    "note": "含氟化合物的代谢与药剂学（氟代条目的辅锚点）"},
+    "schneider2021": {"doi": "10.1007/s00228-021-03202-0", "kind": "primary",
+                      "note": "氘代丁苯那嗪在强 CYP2D6 抑制下的临床 PK（氘代的硬数据）"},
+    "dimartino2023": {"doi": "10.1038/s41573-023-00703-8", "kind": "review",
+                      "note": "氘在药物发现中的进展（DKIE 敏感度排序的来源，开放获取）"},
+    "wrobleski2019": {"doi": "10.1021/acs.jmedchem.9b00444", "kind": "primary",
+                      "note": "地夫可替尼（BMS-986165）发现；酰胺氮 CD3 的选择性理由见 dimartino2023"},
+    "anderson2012": {"doi": "10.1021/jm300491y", "kind": "primary",
+                     "note": "UT-B 抑制剂 3k 带 1,1-二氟乙基；40 倍是化合物层面不是基团层面"},
+    "eidam2018": {"doi": "10.1021/acsmedchemlett.8b00035", "kind": "primary",
+                  "note": "GSK3179106 肠道限制型 RET 抑制剂，携带 CF3-叔丁基（无 Clint 数据）"},
+
+    # --- 2026 swarm pass: saturated 3D arene surrogates --------------------
+    "wiesenfeldt2023": {"doi": "10.1038/s41586-023-06021-8", "kind": "primary",
+                        "note": "通用立方烷合成：首次实现邻位/间位/对位苯环的立方烷替换"},
+    "adak2026": {"doi": "10.1021/jacs.6c05064", "kind": "primary",
+                 "note": "[2]梯烷作邻位苯环等排体（位号模式本库为推断，见 FLAT-24 的 cons）"},
+    "smyrnov2023": {"doi": "10.1002/chem.202302454", "kind": "primary",
+                    "note": "星烷-1,5-二羧酸二甲酯多克级合成（单次 50 g）"},
+    "smyrnov2024": {"doi": "10.1021/acs.orglett.4c01645", "kind": "primary",
+                    "note": "星烷作邻位苯环模拟的拓扑精确性与笼稳定性"},
+    "macallister2026": {"doi": "10.1039/d6sc04786f", "kind": "primary",
+                        "note": "1,3-金刚烷间位芳环等排体（GSK 合作）；溶解度改善但代谢稳定性未改善"},
+    "ren2026": {"doi": "10.1002/anie.7845758", "kind": "primary",
+                "note": "光催化跨环迁移到 1,2,4-三取代 BCH；BCH-奥拉帕利优选对映体超过奥拉帕利"},
+    "denisenko2023nc": {"doi": "10.1038/s41557-023-01222-0", "kind": "primary",
+                        "note": "2-氧杂双环[2.1.1]己烷作邻位苯基等排体；四个配对分子对（洛美他派那对走反）"},
+    "smith2023": {"doi": "10.1021/jacs.3c03207", "kind": "primary",
+                  "note": "Ag(I) 催化立方烷→楔烷；logP/溶解度/pKa 三者对比"},
+    "fujiwara2024": {"doi": "10.1002/chem.202303548", "kind": "primary",
+                     "note": "1,3-楔烷作间位苯环的生物学评价"},
+    "epplin2022": {"doi": "10.1038/s41467-022-33827-3", "kind": "primary",
+                   "note": "[2]梯烷作间位芳环与刚性化环己烷；配对 ADME 无可观察差异"},
+    "diepers2024": {"doi": "10.3762/bjoc.20.78", "kind": "review",
+                    "note": "邻位与间位苯环等排体的出口向量几何 + 配对 ADME 汇总表（开放获取）"},
+
+    # --- 2026 swarm pass: linkers / conformational control -----------------
+    "letsios2026": {"doi": "10.1039/d6cb00127k", "kind": "primary",
+                    "note": "丁二炔 PROTAC 连接子：DC50 35 nM vs MZ1 200 nM，SPR α=31.1，自带拉曼标签"},
+    "pierri2024": {"doi": "10.1016/j.bmcl.2024.129861", "kind": "primary",
+                   "note": "1,4-环己基 PROTAC 连接子的立体翻转：反式更协同，二元 SPR 会挑错赢家"},
+
+    # --- 2026 swarm pass: heteroatom frontier ------------------------------
+    "greenwood2025": {"doi": "10.1021/acs.jmedchem.4c02714", "kind": "primary",
+                      "note": "硫亚胺物理化学与体外参数全景（开放获取）；硫的碱性阶梯 2.5/4.8/10.1"},
+    "deng2023": {"doi": "10.1021/acs.joc.3c01614", "kind": "primary",
+                 "note": "CF3SF4 对标准胺 pKa 与 logD 的影响（付费，本库未读到数值）"},
+    "wallach2026": {"doi": "10.1021/acs.jmedchem.5c02700", "kind": "primary",
+                    "note": "SePP 含硒多药理学分子；硫族行走 呋喃→噻吩→硒吩"},
+    "giovannuzzi2024": {"doi": "10.1021/acs.jmedchem.4c01516", "kind": "primary",
+                        "note": "苯并氧硼杂环己烯 hCA 加合物晶体：同锌结合模式、不同取向"},
+    "kazmi2023": {"doi": "10.1021/acs.jmedchem.3c01194", "kind": "primary",
+                  "note": "半硼萘类：硼 pKa 5.5/7.4/>14 旋钮；注意其「无口服含硼药」表述有误（伊沙佐米）"},
+    "liu2020": {"doi": "10.1021/acs.jmedchem.9b01518", "kind": "primary",
+                "note": "Taniborbactam（VNRX-5133）发现"},
+    "krajnc2019": {"doi": "10.1021/acs.jmedchem.9b00911", "kind": "primary",
+                   "note": "双环硼酸酯 VNRX-5133 同时抑制金属型与丝氨酸型 β-内酰胺酶"},
 }
 
 
@@ -294,14 +399,25 @@ TIERS = {
 # ---------------------------------------------------------------------------
 EVIDENCE = {
     # ---- FLAT (3D benzene isosteres): the set that had real citations ------
-    "FLAT-11": ("A", ["frank2022", "subbaiah2021"], None),
-    "FLAT-12": (
-        "C",
-        ["eaton1970"],
-        "原 KB 引「Smith, Barbasiewicz / Uchiyama et al., J. Am. Chem. Soc. 2023」，"
-        "在 Crossref 未检索到对应文献。楔烷(cuneane)本身的合成可回溯 Eaton 1970 的立方烷异构化；"
-        "但「楔烷作为苯环等排体」的药化数据本库未锚定到一手文献。",
-    ),
+    "FLAT-09": ("A", ["pierri2024"],
+                "C→A 升级（2026 swarm）。此前走 DEFAULT_BY_PREFIX 的默认档。"
+                "Pierri et al., BMCL 2024 在 LRRK2 降解剂 XL01126 上做了本基团最干净的构象配对："
+                "**反式异构体是更好、也更协同的降解剂，尽管二元亲和力明显更弱**；"
+                "机制由高分辨共晶解出 —— 反式采取刚性的「伸出」构象，顺式则**塌回成折叠构象**，"
+                "带一套分子内接触加上与 VHL 的长程接触。沿着截短系列一路到裸 VHL 配体，反式在 VHL 上**始终更弱**。"
+                "所以：一个立体中心翻转、原子数与分子式都不变，就能翻转连接子构象并颠倒二元/三元的排序。"
+                "**结论是这个连接子选择不能靠二元数据排序** —— 二元 SPR 会挑中输家。"
+                "限制：单一靶点（LRRK2/VHL）；定量 α 与 DC50 在 Elsevier 付费墙后，本库只采信摘要 + 晶体学主张。"),
+    "FLAT-11": ("A", ["frank2022", "subbaiah2021"],
+                "**方向修正（2026 swarm）：这个基团常被当作「刚性化」来卖，实测恰恰相反。**"
+                "Frank et al., Nature 2022 测得绕 BCHep-取代基键的转动位垒 ΔG‡ = **1.5 kcal/mol**，"
+                "而母体芳环是 **12 kcal/mol** —— BCHep **保住出射矢量、同时抹掉了构象偏好**。"
+                "想要适应性结合时这是优点；原来那个芳环转子在干活时这是灾难。"
+                "几何（vs 计算间位芳环）：Δφ = 0-7°、Δθ = 3-11°，近乎精确匹配，"
+                "这是 BCP/立方烷（只能做对位）做不到的。"
+                "同篇另有：人与小鼠肝微粒体 CLint 降低、Caco-2 改善、"
+                "BCHep-URB597 对 CYP1A2 弱 7 倍、对 CYP2C9 弱 3 倍。"
+                "凡本库标为「构象控制」的条目都该带一个方向字段（限制 / 释放 / 仅保矢量），否则会教错东西。"),
     "FLAT-13": (
         "A",
         ["levterov2023"],
@@ -354,12 +470,6 @@ EVIDENCE = {
         "原 KB 引「J. Med. Chem. 2023–2025 (Carboxylic Acid Bioisosteres)」——"
         "这是一个年份区间加主题词，不是一条可复核的引文。",
     ),
-    "AMIDE-14": (
-        "C", ["meanwell2023"],
-        "原 KB 引「J. Med. Chem. 2023–2024 (Non-Classical Amide Bioisosteres)」，无法复核。"
-        "注：Crossref 中确有一篇 10.1021/acs.jmedchem.3c01517 报道咪唑啉酮作为酰胺等排体，"
-        "但本库未核实其与本行描述是否一致，故不升级为 A。",
-    ),
     "AMIDE-15": (
         "C", ["meanwell2023"],
         "原 KB 引「J. Med. Chem. 2023–2024」，无卷期页号或作者，无法复核。",
@@ -367,69 +477,47 @@ EVIDENCE = {
     "PHOS-04": (
         "C", [], "原 KB 引「J. Med. Chem. (Monoanionic Phosphate Mimics)」，无年份无作者，无法复核。",
     ),
-    "CAT-05": (
-        "C", [], "原 KB 引「J. Med. Chem. (Non-Hydroxamate HDAC Inhibitors)」，无年份无作者，无法复核。",
-    ),
 
     # ---- FRNT / PHOS / CAT: author named but citation not pinned ----------
-    "FRNT-01": (
-        "C", [],
-        "原 KB 引「Chinthakindi / Lücking, ChemMedChem & ACS Med. Chem. Lett. 2020–2024」，"
-        "跨期刊年份区间，未能定位到单篇。",
-    ),
-    "FRNT-02": ("B", ["lucking2022"], None),
-    "FRNT-03": (
-        "C", [],
-        "原 KB 引「Huang et al., J. Med. Chem. 2016; Finkbeiner et al., J. Med. Chem. 2020」，"
-        "Crossref 检索未命中对应的二甲基氧化膦等排体文献。",
-    ),
+    "FRNT-02": ("A", ["lucking2022", "greenwood2025"],
+                "B→A 升级（2026 swarm）。Greenwood et al., J. Med. Chem. 2025, 68, 4079（开放获取）"
+                "给出本基团全套实测：pKaH **4.8**（磺酰亚胺 2.4-2.5，硫亚胺 10.1 —— "
+                "三者构成一把可调碱性阶梯）、hNE 类似物 logD 1.7、溶解度 94 µg/mL、"
+                "hPPB **46.9%**（系列最低）、PAMPA **0.046**（该对比中最透膜）、"
+                "pH 1/4/7.4/10 下 3 天 40 °C **<0.5% 分解**。"
+                "定位：**NH-硫亚胺（FRNT-12）那个更稳、碱性更弱、更透膜的兄弟**。"
+                "（另记：本库没有「磺酰二亚胺酰胺 sulfondiimidamide」这一行；"
+                "该基团目前唯一可及的来源是 Ball, Chem 2022 的 3 页评论，无任何定量数据，按本库规则不收。）"),
     "FRNT-04": ("A", ["baker2006"], None),
-    "FRNT-05": (
-        "C", ["meanwell2023"],
-        "原 KB 引「Meanwell, J. Med. Chem. 2023; Diaz & Yudin, Nat. Chem.」，后者无年卷页，未复核。",
-    ),
-    "FRNT-06": (
-        "C", [],
-        "原 KB 引「Sieburth et al., J. Med. Chem. / Acc. Chem. Res.」，无年卷页。"
-        "硅二醇蛋白酶抑制剂确有其事（可见 PDB 1Y3G），但本库未锚定到具体论文。",
-    ),
     "FRNT-07": ("B", ["tacke1986"], None),
-    "FRNT-08": (
-        "C", ["hernandez2025"],
-        "原 KB 引「Liu et al., J. Am. Chem. Soc. & J. Med. Chem. (BN-Arene Bioisosteres)」，无法复核。",
-    ),
     "FRNT-09": (
         "C", ["carreira2014"],
         "原 KB 引「Bull, Croft & Carreira, Chem. Rev. / J. Med. Chem.」，无年卷页，未定位到单篇。",
     ),
-    "PHOS-01": (
-        "C", [], "原 KB 引「Burke / Elliott et al., J. Med. Chem. (Phosphate Bioisosteres Review)」，无法复核。",
-    ),
     "PHOS-05": (
         "C", [], "原 KB 引「Winum / Supuran, J. Med. Chem. (Sulfamates as Phosphate Bioisosteres)」，无法复核。",
-    ),
-    "PHOS-06": (
-        "C", [], "原 KB 引「Combs et al., J. Med. Chem. 2006 / 2010」，两个年份无卷页，未定位到单篇。",
     ),
     "PHOS-07": (
         "C", [], "原 KB 引「Elliott et al., J. Med. Chem.」，无年卷页，无法复核。",
     ),
-    "CAT-01": (
-        "C", [], "原 KB 引「Cohen et al., J. Med. Chem. (Metalloenzyme Bioisosteres)」，无年卷页，无法复核。",
-    ),
     "CAT-03": (
         "C", ["meanwell2011"], "原 KB 引「Classic MedChem / Meanwell J. Med. Chem.」，为占位符而非引文。",
-    ),
-    "CAT-04": (
-        "C", [], "原 KB 引「Cohen et al., J. Med. Chem.」，无年卷页，无法复核。",
     ),
 
     # ---- 2026 curation pass: upgrades, now anchored to primary papers -----
     "ACID-12": ("A", ["qiu1998"], "原为占位符出处；2,6-二氟苯酚作为羧酸等排体的一手文献已锚定。"),
-    "FLAT-07": ("A", ["denisenko2023"],
+    "FLAT-07": ("A", ["denisenko2023", "diepers2024"],
                 "原为占位符出处。Denisenko et al., Chem. Sci. 2023 报道的正是 1,2-双取代"
                 "双环[2.1.1]己烷——即本行结构。注意 FLAT-19（双环[3.1.1]庚烷）此前错误地"
-                "挪用了这同一篇文献，那一行仍为 C 级。"),
+                "挪用了这同一篇文献，那一行已隔离。"
+                "**配对数据补全（2026 swarm，两路独立检索收敛到同一篇，也反证了本次改挂是对的）**："
+                "X-ray 对缬沙坦/替米沙坦晶体中的邻位苯环：取代碳间距 **3.05-3.19 Å** vs 邻位苯 3.04-3.10 Å（几乎相同）、"
+                "出口向量碳间距 1.56 Å vs 1.39-1.41 Å、平面角 φ **61-65°** vs 55-57°、"
+                "二面角 |θ| **56-59°** vs **7-8°** —— 保住邻位向量同时离开平面，这正是全部意义。"
+                "五个药物/农药配对的 cLogP 降 **0.7-1.2**；溶解度 5→14 µM（考尼伐坦）、3→18 µM（洛美他派）、11→35 µM（啶酰菌胺）。"
+                "**失败数据同样要写**：代谢稳定性在 5 对里有 4 对**变差**（联苯吡菌胺与氟唑菌酰胺 t½ 降 2-3 倍）；"
+                "联苯吡菌胺溶解度 30→4 µM；三个杀菌剂类似物对黑曲霉效价均**低于**母体；化合物以外消旋体测试；"
+                "几何主张只基于 3 个 BCH 晶体结构。作者明言：**靠 π-堆积的苯环不耐受这个替换**。"),
     "OH-05":   ("A", ["zafrani2017"],
                 "CF2H 不只是「小一号的 OH」：Zafrani 等测定其 Abraham 氢键酸度 A 参数，"
                 "证明它是一个亲脂性氢键供体——在保留 HBD 功能的同时提高 logD，"
@@ -464,9 +552,13 @@ EVIDENCE = {
                  "原引文「J. Med. Chem. 2023–2024 (Non-Classical Amide Bioisosteres)」无法复核；"
                  "已锚定到 Jackson et al., J. Med. Chem. 2023, 66, 16120 —— 标题即"
                  "「Imidazolone as an Amide Bioisostere」，与本行完全对应。"),
-    "PHOS-01": ("A", ["wei2002"],
+    "PHOS-01": ("A", ["wei2002", "kiani2025"],
                 "原引文「Burke / Elliott et al., J. Med. Chem.」无年卷页；"
-                "已锚定到 Burke 组 Wei et al., Bioorg. Med. Chem. Lett. 2002, 12, 2781。"),
+                "已锚定到 Burke 组 Wei et al., Bioorg. Med. Chem. Lett. 2002, 12, 2781。"
+                "**适用范围警告（2026 swarm）**：Kiani et al., ChemBioChem 2025 报道 F2Pmp "
+                "在 SHP2 的 C-SH2 结构域上**把结合完全消除**，而 O-丙二酰酪氨酸（本库 PHOS-12）有效；"
+                "作者据此指出 F2Pmp「不是 SH2 结构域的通用结合体，这挑战了既有认知」。"
+                "**A 级指「有一手文献支撑该替换」，不指「普遍适用」。**"),
     "PHOS-06": ("A", ["combs2006"],
                 "原引文「Combs et al., J. Med. Chem. 2006 / 2010」无卷页；"
                 "已定位到 Combs et al., J. Med. Chem. 2006, 49, 3774。"),
@@ -498,10 +590,10 @@ EVIDENCE = {
                 "原引文「Liu et al., JACS & J. Med. Chem.」无法复核。现锚定到 Liu 组的晶体结构 "
                 "PDB 3HH3：1,2-二氢-1,2-氮杂硼烷结合于 T4 溶菌酶 L99A 疏水腔，同组 3HH4 以苯为对照 —— "
                 "这是「BN 替换后仍占同一疏水腔」的直接结构证据，但不是药化 SAR 数据，故为 B 级。"),
-    "FLAT-12": ("B", ["hernandez2025", "eaton1970"],
-                "「楔烷作为苯环等排体」目前只见于会议摘要，未检索到同行评议的一手论文；"
-                "现锚定到 2025 年苯环等排体全景评估综述 + Eaton 1970 的立方烷异构化（楔烷唯一合成来源）。"
-                "骨架与几何可信，药化数据请自行查证。"),
+    "FLAT-12": ("C", ["hernandez2025", "eaton1970"],
+                "**已隔离**：本库把楔烷的 SMILES 画成了立方烷（六个环全是四元环），"
+                "取代模式与向量类别也随之错，Δ 性质和 3D 出口向量都是按错的骨架算出来发布的。"
+                "它实际画的结构现为 FLAT-22，它想要的结构现为 FLAT-30。详见 quarantine.md。"),
     "ACID-08": ("B", ["soll1993", "ballatore2013"],
                 "顺带补上：方酸作为羧酸等排体的一手文献为 Soll et al., "
                 "Bioorg. Med. Chem. Lett. 1993, 3, 757（3-羟基环丁烯-1,2-二酮）。"
@@ -511,6 +603,96 @@ EVIDENCE = {
                  "本行（3-二氟甲基氧杂环丁烷）仍无文献；但其三氟甲基类似物已由 "
                  "Mukherjee et al., ChemMedChem 2017 合成并评估（见 ALK-10），"
                  "合成可行性因此有旁证，设计思路并不新。"),
+    # ---- 2026 swarm pass (41 rows) ----------------------------------------
+    "ACID-22": ("A", ["alle2023", "ballatore2013"], None),
+    "ACID-23": ("A", ["alle2023"], None),
+    "ACID-24": ("B", ["wang2024"],
+                "化学证据是一手且强（FSO2NCO 双击建库），但该文**未测 pKa / logD 配对**，"
+                "等排性的性质主张是由酰基磺酰胺类推的，不是本篇实测。化学 A 级、性质 B 级，故整体记 B。"),
+    "ACID-25": ("A", ["borhade2015"], "2015 年，在本库偏好的 2020-2026 窗口外；九个芳基化合物，无体内数据。"),
+    "PHOS-08": ("A", ["wilding2021", "zhuang2022"], None),
+    "PHOS-09": ("A", ["datta2025"], None),
+    "PHOS-10": ("A", ["brickute2021"], None),
+    "PHOS-11": ("A", ["berney2021"], None),
+    "PHOS-12": ("A", ["kiani2025"],
+                "这一条直接挑战本库 PHOS-01（F2Pmp，A 级）：同一位点上 F2Pmp 把结合完全消除。"
+                "A 级指「有一手文献支撑该替换」，不指「普遍适用」。"),
+    "AMIDE-18": ("A", ["kang2023"], None),
+    "AMIDE-19": ("A", ["rahman2024"],
+                 "论文内部不一致：引言写酰胺先导血浆 t½ = 30 min，表 3 写 248.25 min。"
+                 "「代谢稳定性提升」的量级以表 3 为准但仍宜复核 SI。"),
+    "AMIDE-20": ("A", ["kim2025"], None),
+    "AMIDE-21": ("A", ["lampkin2021", "verma2018", "fiore2022", "ecker2022"],
+                 "经典基团，列入只因本库确实缺失且 2021 年那篇量化了每个性质的走向。"
+                 "本行的 TPSA −17 是承重主张，故一并挂上 Ecker et al., ACS Med. Chem. Lett. 2022 —— "
+                 "默克在全库范围跑了酰胺/羧酸/酚等排体的配对分子对并**实测 EPSA**，"
+                 "结论是若干被广泛使用的酰胺等排体在极性表面积上「几乎没有好处」。"
+                 "**凡要按计算 TPSA 判断透膜收益的条目，都该先拿这篇校准。**"),
+    "AMIDE-22": ("A", ["wrobleski2019", "dimartino2023"],
+                 "BMS 原文书目经核、摘要已读，但摘要未提氘；CD3/非选择性代谢物的理由来自 "
+                 "Nat. Rev. 综述正文（dimartino2023，开放获取，已读全文）。"),
+    "KET-07": ("B", ["tan2025"],
+               "一手论文、DOI 已核，但等排性主张建立在**计算性质与静电势图**上，"
+               "作者措辞为「potential surrogates」；Nature Chemistry 付费、ChemRxiv 返 403，"
+               "本库**未读到实测 logP / t½**，故不给数字、记 B。"),
+    "KET-08": ("B", ["finkbeiner2020"],
+               "J. Med. Chem. Perspective（综述），含原始配对数据但属示例性而非系统 MMP；"
+               "本库经摘要读结论，表中测定值未核实。"),
+    "EST-07": ("B", ["zhang2022"],
+               "方法学论文：曲美布汀类似物无实测 ADME、无效价、无水解稳定性数据，"
+               "代谢稳定性论证为机理推断。"),
+    "FRNT-11": ("B", ["wu2021", "meanwell2018f"],
+                "主锚点是 Acc. Chem. Res. 的 Account（综述），不是配对分子对论文。"),
+    "HAL-15": ("A", ["rodriguez2020", "johnson2020"], None),
+    "HAL-16": ("A", ["schneider2021", "dimartino2023"], None),
+    "HAL-17": ("A", ["anderson2012"],
+               "2012 年，在本库偏好窗口外；且 40 倍是**化合物层面**的数字，"
+               "3k 与命中物 1 的差别不止二氟乙基，该基团是被牵连进来而非被单独分离。"),
+    "ALK-11": ("B", ["eidam2018"],
+               "一手论文确认该基团用于一个临床候选物，但 GSK3179106 被设计为**肠道限制**、"
+               "刻意不做全身暴露，摘要无 Clint 数字 —— 这不是 CF3-tBu 降低肝清除的证明，故记 B。"),
+    "RING-14": ("B", ["morgenthaler2007", "johnson2020"],
+                "引文经 Crossref 核过（标题/作者/卷/页全对），但 pKa 增量是归属于该汇编的标准文献值，"
+                "**本次未重读其表格**。若要让这些数字在设计决策上承重，先把表拉出来复核。"),
+    "FLAT-22": ("A", ["wiesenfeldt2023"], "本库未读到 logP / 溶解度实测。"),
+    "FLAT-23": ("A", ["wiesenfeldt2023"], "本库未读到 logP / 溶解度实测。"),
+    "FLAT-24": ("B", ["adak2026", "diepers2024"],
+                "书目/作者/摘要已核，正文未读到，**确切位号模式（2,3- 还是 1,2-）是推断**；"
+                "「[2]梯烷 = 双环[2.2.0]己烷」的映射亦为按定义推断。投合成前请对 JACS 的 SI。"),
+    "FLAT-25": ("A", ["smyrnov2023", "smyrnov2024"],
+                "本库 SMILES 经规范秩对称性验证 1,5 模式唯一；但另一路独立检索因无法从付费正文"
+                "确认环骨架而主动放弃给 SMILES —— 两路把握度不同，使用前宜再核。"),
+    "FLAT-26": ("B", ["stashkevych2025"],
+                "该文的生物学验证做在 2-氮杂双环[2.2.2]辛烷上（本库已有），"
+                "1,2-BCP 在文中只是合成可及性结果，**本库未找到它的任何实测性质**。"),
+    "FLAT-27": ("A", ["denisenko2023nc", "diepers2024"], None),
+    "FLAT-28": ("A", ["macallister2026"], None),
+    "FLAT-29": ("A", ["ren2026"],
+                "该文 DOI 后缀形式异常（10.1002/anie.7845758），本库已直接向 Crossref 核实可解析、元数据吻合。"),
+    "FLAT-30": ("A", ["smith2023", "fujiwara2024", "diepers2024"],
+                "酮洛芬楔烷需约 100 倍浓度、反向区域异构体无活性这两点取自 Diepers & Walker 综述，"
+                "属二手，本库未读原表。"),
+    "FLAT-31": ("A", ["epplin2022", "diepers2024"],
+                "作者自陈配对 ADME「所评价的各项参数没有可观察到的差异」—— 实测收益为零，理由纯几何。"),
+    "LINK-08": ("A", ["letsios2026"], None),
+    "FRNT-12": ("A", ["greenwood2025"],
+                "本行只发 S-环丙基 SMILES：论文证明 S-甲基/S-苯基在 pH 1 下 3 天 40 °C 分解 82-95%，"
+                "只有 S-环丙基/环丁基稳定。一条不带环丙基约束的通用 [1*]S(=N)[2*] 会主动误导人。"),
+    "FRNT-13": ("B", ["deng2023"],
+                "论文付费无 OA（OpenAlex: closed）。摘要称确立了 pKa 与 logD 的影响，"
+                "但**本库未读到那些数值**，故本行不给任何数字。另：N-SF4CF3 水解不稳的说法来自"
+                "未核实的 2025 ChemRxiv 预印本，按未确认处理。"),
+    "ARYL-14": ("A", ["wallach2026"],
+                "主张是多药理学 + 体内疗效，**不是 ADME 改善** —— 文中无 Se-vs-S 头对头 ADME 比较。"),
+    "FRNT-14": ("B", ["giovannuzzi2024"],
+                "晶体学与效价是一手且强，但本篇**完全没有 DMPK**（无 logD / 溶解度 / 微粒体 / hERG / 体内）。"),
+    "FRNT-15": ("A", ["kazmi2023"], None),
+    "FRNT-16": ("A", ["kazmi2023"],
+                "该文正文一处表述本库核实为错误：写「FDA 批准的含硼药物无一口服」，"
+                "而伊沙佐米（Ninlaro，2015）就是口服硼酸酯。引用该句前须改。"),
+    "FRNT-17": ("A", ["liu2020", "krajnc2019"],
+                "临床范围要写准：cUTI 三期 NCT03840148 已完成，但 VABP/HABP 三期 NCT06168734 为 WITHDRAWN。"
+                "NDM-1 K224 变体耐药的说法来自二手来源（10.1128/aac.01332-23），本库未核实该 DOI。"),
 }
 
 
@@ -621,4 +803,22 @@ QUARANTINED = {
                "未找到将其作为羰基等排体评估的药化文献。",
     "CAT-03": "吲哚啉-2-酮作为邻苯二酚等排体：这个配对本身存疑（二者电子性质与金属螯合能力差异很大），"
               "且检索不到支持该替换的文献。",
+    "FLAT-12": (
+        "这一行错了三处，而且是本库自己的错，不是引文的错。"
+        "（1）**骨架画错**：它名为「2,6-楔烷 (Cuneane)」，但 SMILES "
+        "`[1*]C12C3C4C1C5C4C3C25[2*]` 的六个环全是四元环 —— 那是**立方烷**。"
+        "真楔烷的环大小为 [3,3,4,4,5,5]。"
+        "（2）**取代模式标错**：两个取代碳相隔 1 键（棱相邻），即 1,2-，不是 2,6-。"
+        "（3）**因此向量类别也错**：1,2（棱）向量夹角约 80°，是**邻位**模拟，"
+        "而本行挂在间位苯环下。Δ 性质与 3D 出口向量都是按立方烷算出来并发布的。"
+        "原引文「Smith, Barbasiewicz / Uchiyama et al., J. Am. Chem. Soc. 2023」在第一轮审计中查无此文；"
+        "现已查清它是真实论文 Smith et al., JACS 2023, 145, 16365（10.1021/jacs.3c03207）的讹误形式 —— "
+        "行的**意图**是对的。"
+        "替代：它实际画的那个结构现为 FLAT-22（1,2-立方烷，Nature 2023，10.1038/s41586-023-06021-8）；"
+        "它**想要**的那个结构 —— 作间位苯环等排体的楔烷，正确区域化学是 1,3（134°）—— 现为 FLAT-30，"
+        "引同一篇 Smith JACS 2023 加 Fujiwara Chem. Eur. J. 2024 的生物学评价。"
+        "（另记：真正的 2,6-楔烷相隔 3 键、夹角约 164°，Smith 等提议它模拟的是"
+        "双平伏式反式-1,4-环己烷，不是间位苯环 —— 所以就算骨架画对，这一行挂的位置也是错的。）"
+    ),
+
 }

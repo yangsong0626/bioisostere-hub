@@ -26,11 +26,13 @@ from kb_catalog import CURATED_KB
 from kb_literature_mined import LITERATURE_MINED_KB
 from kb_denovo import DENOVO_KB
 from kb_curated_2026 import CURATED_2026_KB
+from kb_frontier_2026 import FRONTIER_2026_KB
 from kb_cases import CASES_BY_ID
 from geom3d import build_3d_data
 from references import NARRATIVE_DISCLAIMER, QUARANTINED, TIERS, evidence_for
 
-_ALL_AUTHORED = CURATED_KB + LITERATURE_MINED_KB + CURATED_2026_KB + DENOVO_KB
+_ALL_AUTHORED = (CURATED_KB + LITERATURE_MINED_KB + CURATED_2026_KB
+                 + FRONTIER_2026_KB + DENOVO_KB)
 
 # Rows whose claimed bioisosterism has no findable primary literature are kept
 # on disk but excluded from the library the app and the exports present.

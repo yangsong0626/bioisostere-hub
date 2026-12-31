@@ -91,6 +91,38 @@ def test_ids_unique():
         seen.add(item["id"])
 
 
+def test_no_shadowed_registry_keys():
+    """A repeated key in a dict literal is silently shadowed by the later one.
+
+    references.py is hand-maintained and grew in passes, so an upgrade pass can
+    re-add a key that is already there. Python accepts it: the dict just takes
+    the last value, and nothing in the runtime data looks wrong. The earlier
+    block stays in the file as dead text that reads like live policy.
+
+    This actually happened: the 2026 upgrade pass left 11 shadowed EVIDENCE
+    entries plus one for FLAT-12 -- the shipped tiers were the intended ones,
+    but the file claimed two different things about the same row. ast is the
+    only way to see it, because by the time the module is imported the
+    duplicate is already gone.
+    """
+    import ast
+    import collections
+    src = (Path(__file__).resolve().parent / "references.py").read_text("utf-8")
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Assign):
+            continue
+        name = getattr(node.targets[0], "id", "")
+        if name not in ("CITATIONS", "EVIDENCE", "QUARANTINED", "TIERS",
+                        "DEFAULT_BY_PREFIX"):
+            continue
+        if not isinstance(node.value, ast.Dict):
+            continue
+        keys = [k.value for k in node.value.keys if isinstance(k, ast.Constant)]
+        dupes = sorted(k for k, n in collections.Counter(keys).items() if n > 1)
+        check(not dupes, f"{name} has shadowed key(s): {dupes}")
+
+
 def test_every_row_has_evidence():
     from references import TIERS, evidence_for
     for item in ALL_KB:
