@@ -2,7 +2,7 @@
 
 面向药物化学（Medicinal Chemistry）人员打造的**生物电子等排体速查库、3D 出口向量叠合与先导化合物实时枚举工作台**。
 
-- **183 组生物电子等排体 · 16 大药化母核家族**（112 组经典药化 + 44 组 🔥 前沿文献挖掘 + 7 组 ✅ 2026 新增一手文献条目 + 20 组 💡 De Novo 概念提案）
+- **174 组生物电子等排体 · 16 大药化母核家族**，**无一条出处不可复核**（9 条查不到文献的已移入[隔离区](quarantine.md)）
 - **每条都带证据等级与可点开的 DOI**（A 一手文献 / B 综述锚定 / C 存疑 / D 概念提案）；全部书目信息由 Crossref 解析，仓库里不手写一个卷期号
 - **100% 离线可用的交互式单页应用**（`index.html`，内嵌 RDKit 渲染的 2D SVG 与 ETKDGv3 + MMFF94 3D 构象）
 - **本地 RDKit 实时枚举引擎**（`server.py`：粘贴任意先导分子 SMILES $\to$ 实时生成候选分子 + PAINS/Brenk 结构警示 + 一键导出 `.SDF` / `.CSV`）
@@ -55,6 +55,7 @@ python3 build_webapp.py   # 3. 打包 index.html
 | `kb_denovo.py` | 20 组 AI 原创概念级提案（De Novo，待实验验证） |
 | `kb_curated_2026.py` | 7 组 2026 新增条目，全部 A 级：有一手文献、有 DOI、有公开合成路线 |
 | `references.py` | **引文登记表 + 证据分级**：每条引文只存 DOI，书目信息一律不手写 |
+| `quarantine.md` | 被移出主库的 9 条及其逐条理由（数据仍在 `kb_*.py`，可恢复） |
 | `verify_refs.py` | **把每个 DOI 拿到 Crossref 复核**，解析出作者/期刊/年卷页写入 `references_resolved.json` |
 | `test_kb.py` | 回归测试：封端正确性、SMILES 可解析、CSV 里每个 Δ 都能复算、证据等级完整 |
 | `geom3d.py` | RDKit ETKDGv3 + MMFF94 3D 构象生成与出口向量刚体对齐模块 |
@@ -68,9 +69,9 @@ python3 build_webapp.py   # 3. 打包 index.html
 
 | 等级 | 条目数 | 含义 |
 | :---: | ---: | :--- |
-| **A** | 19 | 一手文献直接报道该等排体的合成/物性/SAR，DOI 已用 Crossref 复核 |
-| **B** | 123 | 权威综述收录该家族，但本库未锚定到报道它的一手文献 |
-| **C** | 21 | 原引文无法复核，或指向的是**另一个化学结构** —— 用之前请自己查 |
+| **A** | 27 | 一手文献直接报道该等排体的合成/物性/SAR，DOI 已用 Crossref 复核 |
+| **B** | 127 | 权威综述收录该家族，但本库未锚定到报道它的一手文献 |
+| **C** | **0** | 曾有 21 条；12 条查到一手文献已升级，9 条查不到的移入[隔离区](quarantine.md) |
 | **D** | 20 | de novo 概念提案，无文献、未经实验验证 |
 
 ### 为什么要做这件事
@@ -98,6 +99,47 @@ python3 verify_refs.py           # 解析 + 复核，写入 references_resolved.
 python3 verify_refs.py --check   # 只复核：与缓存不一致就退出码非 0（可接 CI）
 python3 verify_refs.py --offline # 无网络时只校验登记表自身一致性
 ```
+
+---
+
+## 🧹 v2.3：21 条 C 级全部清空
+
+C 级的意思是「原引文无法复核」。这一轮对 21 条逐条做了专项文献检索，结果只有两种：
+**查到一手文献就升级，查不到就移出主库**——不保留「大概有吧」的中间状态。
+
+### 查到了：12 条升级
+
+| 编号 | 等排体 | 锚定到 |
+| :--- | :--- | :--- |
+| `AMIDE-14` | 2-咪唑啉酮 | [Jackson, *J. Med. Chem.* 2023, 66, 16120](https://doi.org/10.1021/acs.jmedchem.3c01517) — 标题即「Imidazolone as an Amide Bioisostere」 |
+| `PHOS-01` | 二氟亚甲基膦酸 | [Wei, *BMCL* 2002, 12, 2781](https://doi.org/10.1016/s0960-894x(02)00527-9)（Burke 组） |
+| `PHOS-06` | 异噻唑烷酮 (IZD) | [Combs, *J. Med. Chem.* 2006, 49, 3774](https://doi.org/10.1021/jm0600904) |
+| `FRNT-03` | 二甲基氧化膦 | [Huang, *J. Med. Chem.* 2016, 59, 4948](https://doi.org/10.1021/acs.jmedchem.6b00306) — 布加替尼发现论文 |
+| `FRNT-06` | 硅烷二醇 | [Kim, *BMCL* 2002, 12, 3625](https://doi.org/10.1016/s0960-894x(02)00804-1)（Sieburth 组，对应 PDB 1Y3G） |
+| `CAT-01` | 3-羟基-4-吡啶酮 | [Credille, *J. Med. Chem.* 2018, 61, 10206](https://doi.org/10.1021/acs.jmedchem.8b01363)（Cohen 组） |
+| `CAT-04` | 8-羟基喹啉 | [Seo, *Inorg. Chem.* 2022, 61, 7631](https://doi.org/10.1021/acs.inorgchem.2c00891)（Cohen 组） |
+| `CAT-05` | 邻氨基苯甲酰胺 | [Suzuki, *J. Med. Chem.* 1999, 42, 3001](https://doi.org/10.1021/jm980565u) — 恩替诺特/西达本胺谱系的源头 |
+| `FRNT-01` | 磺酰亚胺酰胺 | [Chinthakindi, *Angew.* 2017, 56, 4100](https://doi.org/10.1002/anie.201610456)（综述 → B） |
+| `FRNT-05` | 硼酸 | [Plescia, *EJMC* 2020, 195, 112270](https://doi.org/10.1016/j.ejmech.2020.112270)（综述 → B） |
+| `FRNT-08` | BN-苯 | [PDB 3HH3](https://doi.org/10.2210/pdb3hh3/pdb) — 氮杂硼烷结合 T4 溶菌酶 L99A 腔，同组 3HH4 以苯为对照（结构证据 → B） |
+| `FLAT-12` | 楔烷 | 只有会议摘要，无同行评议一手论文；锚定到 2025 苯环等排体全景综述 + Eaton 1970（→ B） |
+
+顺带把 `ACID-08`（方酸）补到 [Soll, *BMCL* 1993, 3, 757](https://doi.org/10.1016/s0960-894x(01)81269-5)。
+
+### 查不到：9 条移出主库
+
+全部写进 [`quarantine.md`](quarantine.md)，逐条给了理由。数据仍在 `kb_*.py` 里，
+日后找到出处即可恢复。几个典型：
+
+- **`FLAT-19`**（1,2-BCHep）：原引文报道的是双环[2.1.1]**己烷**，专项检索也找不到 1,2-BCHep 的文献。
+  要有文献支撑的邻位苯环等排体，用 `FLAT-07`（1,2-BCHex，A 级）。
+- **`FLAT-16`**（1,2-BCP）：检索到的 BCP 文献**全部是 1,3-双取代**。
+- **`PHOS-04`**（-OCH₂COOH）：最接近的 [Tong 1998](https://doi.org/10.1074/jbc.273.32.20238)
+  讲的是 Ar-**CH₂**COOH，少一个氧，不是同一基团——**不拿近似文献冒充出处**。
+- **`PHOS-05`**（氨磺酸酯）：氨磺酸酯文献都是硫酸酯酶/碳酸酐酶的不可逆弹头或锌结合基，
+  不是「磷酸单酯等排体」这一用法。
+
+UI 上的证据筛选钮现在由数据生成，空的等级不会再显示出一个点了没结果的按钮。
 
 ---
 

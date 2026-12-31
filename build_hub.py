@@ -27,9 +27,16 @@ from kb_denovo import DENOVO_KB
 from kb_curated_2026 import CURATED_2026_KB
 from kb_cases import CASES_BY_ID
 from geom3d import build_3d_data
-from references import NARRATIVE_DISCLAIMER, TIERS, evidence_for
+from references import NARRATIVE_DISCLAIMER, QUARANTINED, TIERS, evidence_for
 
-ALL_KB = CURATED_KB + LITERATURE_MINED_KB + CURATED_2026_KB + DENOVO_KB
+_ALL_AUTHORED = CURATED_KB + LITERATURE_MINED_KB + CURATED_2026_KB + DENOVO_KB
+
+# Rows whose claimed bioisosterism has no findable primary literature are kept
+# on disk but excluded from the library the app and the exports present.
+ALL_KB = [e for e in _ALL_AUTHORED if e["id"] not in QUARANTINED]
+QUARANTINED_ENTRIES = [e for e in _ALL_AUTHORED if e["id"] in QUARANTINED]
+_missing = set(QUARANTINED) - {e["id"] for e in _ALL_AUTHORED}
+assert not _missing, f"QUARANTINED names rows that do not exist: {sorted(_missing)}" 
 
 # Outputs land next to this script, inside the repo, so a fresh clone rebuilds.
 BASE_DIR = Path(__file__).resolve().parent
@@ -551,7 +558,35 @@ def process_lead_demo(name: str, title: str, description: str, parent_smiles: st
     }
 
 
+def export_quarantine_md(path: Path):
+    """Document what was taken out of the library and why."""
+    lines = [
+        "# 隔离区：已从主库移出的条目",
+        "",
+        f"共 {len(QUARANTINED_ENTRIES)} 条。它们原为 C 级——原引文无法复核——随后的专项文献检索"
+        "**也没能找到任何一手论文报道该替换**。",
+        "",
+        "结构本身有效、Δ 性质也能复算，但本库不会断言它们是已知的生物电子等排体，",
+        "因此不出现在 `index.html`、`bioisostere_kb.csv` / `.xlsx` / `.md` 里。",
+        "",
+        "数据仍保留在 `kb_*.py` 中。若日后找到可复核的出处：把它加进 `references.py` 的 "
+        "`EVIDENCE` 并从 `QUARANTINED` 里删掉，即可恢复。",
+        "",
+        "| 编号 | 原基团 → 等排体 | 替换 SMILES | 移出理由 |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for e in sorted(QUARANTINED_ENTRIES, key=lambda x: x["id"]):
+        reason = QUARANTINED[e["id"]].replace("\n", " ")
+        lines.append(
+            f"| `{e['id']}` | {e['original_name']} → **{e['replacement_name']}** | "
+            f"`{e['replacement_smiles']}` | {reason} |"
+        )
+    lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main():
+    export_quarantine_md(BASE_DIR / "quarantine.md")
     kb_entries = enrich_kb()
     export_kb_csv(kb_entries, BASE_DIR / "bioisostere_kb.csv")
     export_kb_xlsx(kb_entries, BASE_DIR / "bioisostere_kb.xlsx")

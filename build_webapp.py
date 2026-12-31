@@ -666,8 +666,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <input id="searchInput" class="search-input" type="text" placeholder="搜索名称、SMILES、文献作者/期刊、经典药物或团队笔记（如 Mykhailiuk、Nature、BCHep、磷酸）..." />
         <span class="pill" id="frontierToggle" style="border-color:#f59e0b;color:#b45309;background:#fffbeb;">🔥 前沿文献</span>
         <span class="pill" id="denovoToggle" style="border-color:#8b5cf6;color:#6d28d9;background:#f5f3ff;">💡 AI原创提案</span>
-        <span class="pill tier-pill" data-tier="A" style="border-color:#16a34a;color:#15803d;background:#f0fdf4;">证据 A 一手文献</span>
-        <span class="pill tier-pill" data-tier="C" style="border-color:#f59e0b;color:#b45309;background:#fffbeb;">证据 C 存疑（自己查）</span>
+        <span id="tierPills" style="display:contents;"></span>
         <select id="sortSelect" class="sort-select">
           <option value="default">排序：默认分组</option>
           <option value="clogp_asc">ΔcLogP 从低到高（降脂优先）</option>
@@ -949,6 +948,28 @@ function initTabs() {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+}
+
+function renderTierPills() {
+  const counts = {};
+  HUB_DATA.kb.forEach(x => { counts[x.evidence_tier] = (counts[x.evidence_tier] || 0) + 1; });
+  const host = document.getElementById('tierPills');
+  host.innerHTML = Object.keys(TIERS)
+    .filter(t => counts[t])          // never offer a filter that returns nothing
+    .map(t => {
+      const c = TIERS[t].color;
+      return `<span class="pill tier-pill" data-tier="${t}" title="${TIERS[t].desc}"`
+           + ` style="border-color:${c};color:${c};">证据 ${t} ${TIERS[t].label} (${counts[t]})</span>`;
+    }).join('');
+  host.querySelectorAll('.tier-pill').forEach(el => {
+    el.addEventListener('click', () => {
+      const t = el.dataset.tier;
+      if (state.tiers.has(t)) state.tiers.delete(t); else state.tiers.add(t);
+      el.style.filter = state.tiers.has(t) ? 'brightness(0.86) saturate(1.5)' : '';
+      el.style.fontWeight = state.tiers.has(t) ? '800' : '';
+      renderCards();
     });
   });
 }
@@ -1686,15 +1707,6 @@ document.getElementById('denovoToggle').addEventListener('click', () => {
   syncSpecialToggles();
   renderCards();
 });
-document.querySelectorAll('.tier-pill').forEach(el => {
-  el.addEventListener('click', () => {
-    const t = el.dataset.tier;
-    if (state.tiers.has(t)) state.tiers.delete(t); else state.tiers.add(t);
-    el.style.filter = state.tiers.has(t) ? 'brightness(0.86) saturate(1.5)' : '';
-    el.style.fontWeight = state.tiers.has(t) ? '800' : '';
-    renderCards();
-  });
-});
 document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderCards(); });
 document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderCards(); });
 document.getElementById('resetFiltersBtn').addEventListener('click', () => {
@@ -1788,6 +1800,7 @@ document.getElementById('modal3d').addEventListener('click', e => {
 // Boot
 initTabs();
 renderHeaderStats(null);
+renderTierPills();
 renderFilters();
 renderCards();
 renderMatrix();

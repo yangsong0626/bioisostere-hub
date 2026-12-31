@@ -15,7 +15,9 @@ here. Nobody hand-types a volume number, so nobody can mistype one.
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -41,6 +43,12 @@ ABBREV = {
     "Chemical Reviews": "Chem. Rev.",
     "Chemistry – A European Journal": "Chem. Eur. J.",
     "Chemistry - A European Journal": "Chem. Eur. J.",
+    "Bioorganic & Medicinal Chemistry Letters": "Bioorg. Med. Chem. Lett.",
+    "Bioorganic & Medicinal Chemistry": "Bioorg. Med. Chem.",
+    "European Journal of Medicinal Chemistry": "Eur. J. Med. Chem.",
+    "Journal of Biological Chemistry": "J. Biol. Chem.",
+    "Inorganic Chemistry": "Inorg. Chem.",
+    "Worldwide Protein Data Bank": "PDB",
 }
 
 
@@ -61,6 +69,11 @@ def fetch(doi: str, retries: int = 3) -> dict:
     raise RuntimeError(f"Crossref unreachable for {doi}: {last}")
 
 
+def _strip_tags(text: str) -> str:
+    """Crossref titles carry <i>/<sub> markup; the UI renders them as plain text."""
+    return re.sub(r"<[^>]+>", "", text)
+
+
 def normalise(doi: str, msg: dict) -> dict:
     authors = msg.get("author") or []
     first = authors[0].get("family", "?") if authors else "?"
@@ -68,10 +81,10 @@ def normalise(doi: str, msg: dict) -> dict:
         author_str = f"{first} et al."
     else:
         author_str = first
-    journal_full = (msg.get("container-title") or ["?"])[0]
+    journal_full = html.unescape((msg.get("container-title") or ["?"])[0])
     year = (msg.get("issued", {}).get("date-parts") or [[None]])[0][0]
     locator = msg.get("page") or msg.get("article-number") or ""
-    title = " ".join((msg.get("title") or ["?"])[0].split())
+    title = " ".join(html.unescape(_strip_tags((msg.get("title") or ["?"])[0])).split())
     return {
         "doi": doi,
         "authors": author_str,
