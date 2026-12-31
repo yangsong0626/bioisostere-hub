@@ -123,6 +123,51 @@ def test_no_shadowed_registry_keys():
         check(not dupes, f"{name} has shadowed key(s): {dupes}")
 
 
+def test_no_duplicate_pairs_including_quarantine():
+    """No two authored rows may share an (original, replacement) pair.
+
+    The check has to span the QUARANTINED rows too, and that is the whole
+    point of it. A dedup pass that compares new candidates against
+    bioisostere_kb.csv is comparing against the SHIPPED rows -- and the
+    shipped set excludes everything quarantined. So a group that was
+    quarantined for lack of evidence can be re-added later as a brand new row
+    the moment a paper turns up, instead of being restored, and the library
+    ends up asserting the same replacement twice under two ids with two
+    different evidence notes.
+
+    This happened in the 2026 pass: FLAT-26 (1,2-BCP) was added as new while
+    the identical pair sat in quarantine as FLAT-16. FLAT-16 was restored and
+    FLAT-26 dropped. quarantine.md already documents restoring as the right
+    move; nothing enforced it.
+
+    FLAT-21 supersedes NOVEL-02 deliberately and declares it, so a row with a
+    "supersedes" key is allowed to collide with exactly the row it names.
+    """
+    import collections
+    from build_hub import QUARANTINED_ENTRIES
+
+    def canon(smiles):
+        mol = Chem.MolFromSmiles(smiles)
+        return Chem.MolToSmiles(mol) if mol else None
+
+    pairs = collections.defaultdict(list)
+    for item in list(ALL_KB) + list(QUARANTINED_ENTRIES):
+        key = (canon(item["original_smiles"]), canon(item["replacement_smiles"]))
+        check(None not in key, f"{item['id']}: unparsable SMILES in pair")
+        pairs[key].append(item)
+
+    for key, group in pairs.items():
+        if len(group) < 2:
+            continue
+        ids = sorted(e["id"] for e in group)
+        declared = {e["id"] for e in group if e.get("supersedes") in ids}
+        superseded = {e.get("supersedes") for e in group if e.get("supersedes")}
+        check(
+            set(ids) <= declared | superseded,
+            f"rows share an (original, replacement) pair without declaring it: {ids}",
+        )
+
+
 def test_every_row_has_evidence():
     from references import TIERS, evidence_for
     for item in ALL_KB:

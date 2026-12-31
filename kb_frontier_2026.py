@@ -663,28 +663,6 @@ FRONTIER_2026_KB = [
         "citation_keys": ["smyrnov2023", "smyrnov2024"],
     },
     {
-        "id": "FLAT-26", "category": "6. 苯环3D等排体(逃离平面)", "is_frontier": True,
-        "original_name": "邻位苯环 (1,2-Phenylene)", "original_smiles": "[1*]c1ccccc1[2*]",
-        "replacement_name": "1,2-二取代双环[1.1.1]戊烷 (1,2-BCP)", "replacement_smiles": "[1*]C12CC(C1)C2[2*]",
-        "goals": ["提高三维性", "专利突破"],
-        "pka_note": "全碳笼，电子中性",
-        "exit_vector": "桥头 + 相邻桥碳。本库计算：1.56 Å / 3.67 Å / **98.9°**，"
-                "明显宽于梯烷/星烷 —— **这是较松的邻位模拟，为合成便利而选，不为几何保真而选**",
-        "pros": "库里只有 1,3-BCP（对位，FLAT-01）、1-BCP（ALK-02）与 2,2-二氟-BCP（NOVEL-08）。"
-                "这一条把药化里采用度最高的那个笼变成**邻位**替代 —— "
-                "**最大化复用现有的 BCP 经验、SAR 直觉与供应链**。"
-                "论文称这些是「此前**几乎无法获得**的 1,2-二取代双环[1.1.1]戊烷 —— 邻位苯环的饱和类似物」。"
-                "合成为 KOtBu/I2/CO2 对环状烯基胺的环化（氮杂系列可放大到 20 g）"
-                "**结合氮删除策略**切掉那个氮：2-氮杂双环[2.1.1]己烷 → 氮删除 → 1,2-BCP，"
-                "从烯基胺起算老实说约 4–6 步",
-        "cons": "该文的**生物学验证做在 2-氮杂双环[2.2.2]辛烷上（本库已有）**，"
-                "1,2-BCP 在文中只是一个**合成可及性结果** —— **本库未找到它的任何实测性质**。"
-                "氮删除多一步、试剂贵。几何上偏宽，若邻位夹角是承重的，先试梯烷或星烷",
-        "sa_difficulty": "中",
-        "drug_case": "Stashkevych 等（Angew 2025）经氮删除获得此前几乎无法获得的 1,2-二取代 BCP",
-        "citation_keys": ["stashkevych2025"],
-    },
-    {
         "id": "FLAT-27", "category": "6. 苯环3D等排体(逃离平面)", "is_frontier": True,
         "original_name": "邻位苯环 (1,2-Phenylene)", "original_smiles": "[1*]c1ccccc1[2*]",
         "replacement_name": "1,5-二取代-2-氧杂双环[2.1.1]己烷 (ortho oxa-BCH)",
