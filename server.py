@@ -28,7 +28,8 @@ from rdkit.Chem import AllChem, Crippen, Descriptors, FilterCatalog, QED, rdMolD
 from rdkit.Chem.Draw import rdMolDraw2D
 
 BASE_DIR = Path(__file__).resolve().parent
-BIOISOSTERE_SCRIPT = BASE_DIR / "scripts" / "bioisosteres.py"
+
+from build_hub import enrich_kb
 
 # Build RDKit PAINS + Brenk Structural Alert FilterCatalog once at startup
 _fc_params = FilterCatalog.FilterCatalogParams()
@@ -92,58 +93,62 @@ def run_live_enumeration(smiles: str, categories: list | None = None) -> dict:
     parent_alerts = check_alerts(parent_mol)
     parent_svg = mol_to_svg(parent_mol, 250, 150)
 
-    with tempfile.TemporaryDirectory() as tmpdir:
-        sdf_out = Path(tmpdir) / "out.sdf"
-        csv_out = Path(tmpdir) / "out.csv"
-        cmd = [
-            sys.executable,
-            str(BIOISOSTERE_SCRIPT),
-            canonical_parent,
-            "-o", str(sdf_out),
-            "--csv", str(csv_out),
-        ]
-        if categories:
-            cmd.extend(["--category", ",".join(categories)])
+    # Enumerate in-process with the library's own transformation engine.
+    #
+    # This used to shell out to scripts/bioisosteres.py, which imports a
+    # module (_chem_io) that is not in the repository -- so this endpoint,
+    # the only "paste your molecule" path the project had, failed on every
+    # clone. Worse, the subprocess reported the failure as "RDKit is
+    # required. Install with: pip install rdkit", which sent anyone who hit
+    # it off to reinstall a package that was already there.
+    #
+    # suggest.py drives the same 174 rows and is covered by
+    # test_every_transformation_round_trips, so there is no second
+    # enumeration path to keep in step with this one.
+    from suggest import apply_all
 
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
-        if proc.returncode != 0:
-            raise RuntimeError(proc.stderr.strip() or proc.stdout.strip() or "枚举脚本运行失败")
+    _canonical, _parent_props, hits = apply_all(canonical_parent, enrich_kb())
+    if categories:
+        wanted = set(categories)
+        hits = [h for h in hits if h["entry"]["category"] in wanted]
 
-        analogs = []
-        if csv_out.exists():
-            with open(csv_out, "r", encoding="utf-8") as f:
-                reader = csv.DictReader(f)
-                for idx, row in enumerate(reader, start=1):
-                    smi = row["smiles"]
-                    m = Chem.MolFromSmiles(smi)
-                    if m is None:
-                        continue
-                    props = calc_props(m)
-                    alerts = check_alerts(m)
-                    analogs.append({
-                        "id": f"LIVE-{idx:02d}",
-                        "smiles": smi,
-                        "category": row["category"],
-                        "replacement": row["replacement"],
-                        "source_fragment": row["source_fragment"],
-                        "target_fragment": row["target_fragment"],
-                        "rationale": row["rationale"],
-                        "MW": props["MW"],
-                        "cLogP": props["cLogP"],
-                        "TPSA": props["TPSA"],
-                        "HBD": props["HBD"],
-                        "HBA": props["HBA"],
-                        "RotB": props["RotB"],
-                        "Fsp3": props["Fsp3"],
-                        "QED": props["QED"],
-                        "delta_mw": round(props["MW"] - parent_props["MW"], 2),
-                        "delta_clogp": round(props["cLogP"] - parent_props["cLogP"], 2),
-                        "delta_tpsa": round(props["TPSA"] - parent_props["TPSA"], 2),
-                        "delta_fsp3": round(props["Fsp3"] - parent_props["Fsp3"], 3),
-                        "delta_qed": round(props["QED"] - parent_props["QED"], 3),
-                        "alerts": alerts,
-                        "svg": mol_to_svg(m, 225, 135),
-                    })
+    analogs = []
+    for idx, hit in enumerate(hits, start=1):
+        m = Chem.MolFromSmiles(hit["smiles"])
+        if m is None:
+            continue
+        entry = hit["entry"]
+        props = calc_props(m)
+        alerts = check_alerts(m)
+        analogs.append({
+            "id": f"LIVE-{idx:02d}",
+            "bioisostere_id": entry["id"],
+            "smiles": hit["smiles"],
+            "category": entry["category"],
+            "replacement": entry["replacement_name"],
+            "source_fragment": entry["original_smiles"],
+            "target_fragment": entry["replacement_smiles"],
+            "rationale": entry.get("pros", ""),
+            "evidence_tier": entry["evidence_tier"],
+            "doi": entry.get("doi", ""),
+            "reference": entry.get("reference", ""),
+            "sa_difficulty": entry.get("sa_difficulty", ""),
+            "MW": props["MW"],
+            "cLogP": props["cLogP"],
+            "TPSA": props["TPSA"],
+            "HBD": props["HBD"],
+            "HBA": props["HBA"],
+            "RotB": props["RotB"],
+            "Fsp3": props["Fsp3"],
+            "QED": props["QED"],
+            "delta_mw": round(props["MW"] - parent_props["MW"], 2),
+            "delta_clogp": round(props["cLogP"] - parent_props["cLogP"], 2),
+            "delta_tpsa": round(props["TPSA"] - parent_props["TPSA"], 2),
+            "delta_fsp3": round(props["Fsp3"] - parent_props["Fsp3"], 3),
+            "delta_qed": round(props["QED"] - parent_props["QED"], 3),
+            "alerts": alerts,
+            "svg": mol_to_svg(m, 225, 135),
+        })
 
     return {
         "parent_smiles": canonical_parent,
