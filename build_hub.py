@@ -24,11 +24,12 @@ from openpyxl.utils import get_column_letter
 from kb_catalog import CURATED_KB
 from kb_literature_mined import LITERATURE_MINED_KB
 from kb_denovo import DENOVO_KB
+from kb_curated_2026 import CURATED_2026_KB
 from kb_cases import CASES_BY_ID
 from geom3d import build_3d_data
 from references import NARRATIVE_DISCLAIMER, TIERS, evidence_for
 
-ALL_KB = CURATED_KB + LITERATURE_MINED_KB + DENOVO_KB
+ALL_KB = CURATED_KB + LITERATURE_MINED_KB + CURATED_2026_KB + DENOVO_KB
 
 # Outputs land next to this script, inside the repo, so a fresh clone rebuilds.
 BASE_DIR = Path(__file__).resolve().parent

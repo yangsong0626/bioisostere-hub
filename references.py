@@ -133,6 +133,63 @@ CITATIONS = {
         "kind": "review",
         "note": "Sila-substitution 药物设计策略原始论述",
     },
+
+    # --- 2026 curation pass: primary papers for the kb_curated_2026 entries --
+    "giraudo2018": {
+        "doi": "10.1016/j.ejmech.2018.08.094",
+        "kind": "primary",
+        "note": "4-羟基-1,2,3-三氮唑作为羧酸等排体骨架",
+    },
+    "chiodi2026": {
+        "doi": "10.1021/acs.jmedchem.6c02769",
+        "kind": "primary",
+        "note": "gem-二甲基甲醇：显著降脂性的叔丁基等排体",
+    },
+    "westphal2015": {
+        "doi": "10.1002/cmdc.201402502",
+        "kind": "primary",
+        "note": "叔丁基等排体的物性与 PK 系统评估",
+    },
+    "mukherjee2017": {
+        "doi": "10.1002/cmdc.201700333",
+        "kind": "primary",
+        "note": "三氟甲基氧杂环丁烷：合成与叔丁基等排体评估",
+    },
+    "paul2023": {
+        "doi": "10.1039/d3sc02695g",
+        "kind": "primary",
+        "note": "2,5-双环[2.1.1]己烷作为刚性化环戊烷变体",
+    },
+    "dibchak2025": {
+        "doi": "10.1002/anie.202505519",
+        "kind": "primary",
+        "note": "3-氧杂双环[3.1.1]庚烷作为间位苯环等排体（本库曾误标为 AI 原创提案）",
+    },
+    "morgenthaler2007": {
+        "doi": "10.1002/cmdc.200700059",
+        "kind": "primary",
+        "note": "氟取代对胺碱性的定量调控，ΔpKa 可外推数据集",
+    },
+    "zafrani2017": {
+        "doi": "10.1021/acs.jmedchem.6b01691",
+        "kind": "primary",
+        "note": "CF2H 作为「亲脂性氢键供体」，给出 Abraham A 参数",
+    },
+    "qiu1998": {
+        "doi": "10.1021/jm980435l",
+        "kind": "primary",
+        "note": "2,6-二氟苯酚作为羧酸等排体（GABA 类似物）",
+    },
+    "burkhard2010": {
+        "doi": "10.1002/anie.200907155",
+        "kind": "review",
+        "note": "氧杂环丁烷在药物发现中的应用综述",
+    },
+    "fang2024": {
+        "doi": "10.1055/s-0043-1775395",
+        "kind": "review",
+        "note": "BCP 作为苯环等排体的应用综述",
+    },
 }
 
 
@@ -303,6 +360,46 @@ EVIDENCE = {
     "CAT-04": (
         "C", [], "原 KB 引「Cohen et al., J. Med. Chem.」，无年卷页，无法复核。",
     ),
+
+    # ---- 2026 curation pass: upgrades, now anchored to primary papers -----
+    "ACID-12": ("A", ["qiu1998"], "原为占位符出处；2,6-二氟苯酚作为羧酸等排体的一手文献已锚定。"),
+    "FLAT-07": ("A", ["denisenko2023"],
+                "原为占位符出处。Denisenko et al., Chem. Sci. 2023 报道的正是 1,2-双取代"
+                "双环[2.1.1]己烷——即本行结构。注意 FLAT-19（双环[3.1.1]庚烷）此前错误地"
+                "挪用了这同一篇文献，那一行仍为 C 级。"),
+    "OH-05":   ("A", ["zafrani2017"],
+                "CF2H 不只是「小一号的 OH」：Zafrani 等测定其 Abraham 氢键酸度 A 参数，"
+                "证明它是一个亲脂性氢键供体——在保留 HBD 功能的同时提高 logD，"
+                "这正是 OH 换 CF2H 能同时改善透膜与保活性的原因。"),
+    "HAL-12":  ("A", ["zafrani2017", "meanwell2018f"], None),
+    "ALK-02":  ("B", ["fang2024", "meanwell2011"], None),
+    "ALK-03":  ("B", ["westphal2015"], None),
+    "ALK-04":  ("B", ["westphal2015", "burkhard2010"], None),
+    "ALK-05":  ("B", ["westphal2015"], None),
+    "ALK-06":  ("B", ["westphal2015"], None),
+    "ALK-07":  ("B", ["burkhard2010"], None),
+    "KET-01":  ("B", ["burkhard2010"], None),
+    "RING-10": ("B", ["burkhard2010"], None),
+    "FLAT-01": ("B", ["fang2024", "subbaiah2021"], None),
+
+    # ---- 2026 curation pass: new tier-A rows ------------------------------
+    "ACID-21": ("A", ["giraudo2018", "ballatore2013"], None),
+    "ALK-09":  ("A", ["chiodi2026", "westphal2015"], None),
+    "ALK-10":  ("A", ["mukherjee2017", "westphal2015"], None),
+    "RING-11": ("A", ["paul2023", "subbaiah2021"], None),
+    "FLAT-21": ("A", ["dibchak2025", "frank2022"], None),
+    "RING-12": ("A", ["morgenthaler2007"], None),
+    "RING-13": ("A", ["morgenthaler2007"], None),
+
+    # ---- de novo claims that turned out to be published --------------------
+    "NOVEL-02": ("D", ["dibchak2025"],
+                 "⚠️ 这条此前标为「AI 原创概念提案」，但它并非原创：Dibchak et al., "
+                 "Angew. Chem. Int. Ed. 2025 已报道 3-氧杂双环[3.1.1]庚烷作为间位苯环等排体。"
+                 "已另建 FLAT-21 作为有文献支撑的 A 级条目，本行保留仅为记录这次更正。"),
+    "NOVEL-17": ("D", ["mukherjee2017"],
+                 "本行（3-二氟甲基氧杂环丁烷）仍无文献；但其三氟甲基类似物已由 "
+                 "Mukherjee et al., ChemMedChem 2017 合成并评估（见 ALK-10），"
+                 "合成可行性因此有旁证，设计思路并不新。"),
 }
 
 
