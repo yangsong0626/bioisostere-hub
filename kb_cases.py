@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Curated Success & Failure / Pitfall Cases for all 176 bioisostere pairs.
+Curated Success & Failure / Pitfall Cases for all bioisostere pairs (224 entries).
 - For classical & literature-mined entries (156): grounded in real clinical drugs,
   withdrawn drugs, and published MMP activity cliffs / ADMET failures.
 - For AI De Novo proposals (20): explicitly labeled as conceptual (no lab data yet),

@@ -2,7 +2,7 @@
 
 面向药物化学（Medicinal Chemistry）人员打造的**生物电子等排体速查库、3D 出口向量叠合与先导化合物实时枚举工作台**。
 
-- **174 组生物电子等排体 · 16 大药化母核家族**，**无一条出处不可复核**（9 条查不到文献的已移入[隔离区](quarantine.md)）
+- **214 组生物电子等排体 · 16 大药化母核家族**，**无一条出处不可复核**（10 条查不到文献、或本库自己画错结构的已移入[隔离区](quarantine.md)）
 - **每条都带证据等级与可点开的 DOI**（A 一手文献 / B 综述锚定 / C 存疑 / D 概念提案）；全部书目信息由 Crossref 解析，仓库里不手写一个卷期号
 - **100% 离线可用的交互式单页应用**（`index.html`，内嵌 RDKit 渲染的 2D SVG 与 ETKDGv3 + MMFF94 3D 构象）
 - **本地 RDKit 实时枚举引擎**（`server.py`：粘贴任意先导分子 SMILES $\to$ 实时生成候选分子 + PAINS/Brenk 结构警示 + 一键导出 `.SDF` / `.CSV`）
@@ -237,7 +237,7 @@ python3 suggest.py "CC(C)(C)c1ccc(Nc2ncnc3[nH]ccc23)cc1" --goal metabolism --tie
 实现上有个坑值得记：反应 SMARTS 的**左侧必须钉住非连接点原子的连接度**。
 不钉的话，`*C`（甲基）会匹配上 CF₃ 的碳、把氟当成连接点，于是「变换」把分子撕碎——
 塞来昔布上会吐出 9 个产物，其中 `FC(F)F`、`NS(=O)(=O)C(F)F` 这种纯粹是垃圾。
-钉住之后只剩 1 个正确产物。`test_every_transformation_round_trips` 对全部 174 行
+钉住之后只剩 1 个正确产物。`test_every_transformation_round_trips` 对全部 214 行
 做了往返验证：建一个最小载体分子、跑变换、断言产物真的含有替换片段。
 
 ---
@@ -404,6 +404,6 @@ python3 test_kb.py
 ---
 
 ## 🔬 科学免责声明
-- 知识库中所有 $\Delta c\log P$、$\Delta \text{TPSA}$、$\Delta F\text{sp}^3$ 与 3D 出口向量间距均基于 RDKit 在匹配模型骨架上计算所得（176/176 条 SMILES 可解析、Δ 值可完全复算），实际分子效应具有靶点与上下文依赖性。
+- 知识库中所有 $\Delta c\log P$、$\Delta \text{TPSA}$、$\Delta F\text{sp}^3$ 与 3D 出口向量间距均基于 RDKit 在匹配模型骨架上计算所得（214/214 条 SMILES 可解析、Δ 值可完全复算），实际分子效应具有靶点与上下文依赖性。
 - **`pros` / `cons` / `success_case` / `failure_case` / `pka_note` 为模型批量生成的叙述，未逐条核对一手文献**，其中的具体数字（倍数、Å²、%）不应直接引用。卡片上用虚线框 + ⚠️ 标出。它们作为**假设**有用，作为**数据**不可用。
 - 第 16 类（`💡 AI原创概念提案`）为基于物理有机第一性原理的 de novo 设计构想，投入合成前建议完成 DFT 计算与化学/代谢稳定性验证。
