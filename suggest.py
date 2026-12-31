@@ -32,6 +32,10 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
+# An idea you cannot make is not a suggestion. Where two candidates are
+# otherwise equal, the one somebody can actually run next week goes first.
+SYNTH_ORDER = {"易": 0, "中": 1, "难": 2}
+
 # Goal keyword -> (library goal tags it matches, how to score a candidate).
 # Scores are "how much this helps", so bigger is better in every case.
 GOALS = {
@@ -186,9 +190,12 @@ def main() -> int:
         # primary-literature one.
         hits.sort(key=lambda h: (tag not in (h["entry"].get("goals") or []),
                                  -score(h["delta"]),
+                                 SYNTH_ORDER.get(h["entry"].get("sa_difficulty"), 9),
                                  h["entry"]["evidence_tier"]))
     else:
-        hits.sort(key=lambda h: (h["entry"]["evidence_tier"], h["entry"]["id"]))
+        hits.sort(key=lambda h: (h["entry"]["evidence_tier"],
+                                 SYNTH_ORDER.get(h["entry"].get("sa_difficulty"), 9),
+                                 h["entry"]["id"]))
 
     print(f"\n输入: {parent_smiles}")
     print(f"      MW {parent_props['MW']:.1f}  cLogP {parent_props['cLogP']:.2f}  "
