@@ -381,7 +381,11 @@ LITERATURE_MINED_KB = [
     {
         "id": "CAT-01", "category": "15. 邻苯二酚与螯合弹头", "is_frontier": True,
         "original_name": "邻苯二酚 (Catechol)", "original_smiles": "*c1ccc(O)c(O)c1",
-        "replacement_name": "3-羟基-4-吡啶酮 (3-Hydroxy-4-pyridinone)", "replacement_smiles": "*c1cn(C)c(=O)c(O)c1",
+        "replacement_name": "3-羟基-4-吡啶酮 (3-Hydroxy-4-pyridinone)", "replacement_smiles": "*n1cc(O)c(=O)cc1",  # was *c1cn(C)c(=O)c(O)c1 -- that ring is a 3-hydroxy-2-pyridinone, not the
+        # 4-pyridinone this row is named for and deferiprone actually is. Caught by
+        # the drug_structures fragment audit (the cited drug did not contain the
+        # group the row claimed). Attachment moved to N, which is where the
+        # hydroxypyridinone MBPs in the cited work are substituted.
         "goals": ["阻断代谢", "降cLogP", "提水溶性"],
         "pka_note": "两性/中性（pKa1 ~3.6, pKa2 ~9.8），强双齿金属螯合",
         "exit_vector": "平面六元环，精准保留邻苯二酚双氧螯合距离",

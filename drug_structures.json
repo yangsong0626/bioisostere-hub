@@ -1,0 +1,536 @@
+{
+ "Abacavir": {
+  "chembl_id": "CHEMBL1380",
+  "max_phase": "4.0",
+  "pref_name": "ABACAVIR",
+  "smiles": "Nc1nc(NC2CC2)c2ncn([C@H]3C=C[C@@H](CO)C3)c2n1"
+ },
+ "Afatinib": {
+  "chembl_id": "CHEMBL1173655",
+  "max_phase": "4.0",
+  "pref_name": "AFATINIB",
+  "smiles": "CN(C)C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1"
+ },
+ "Alendronate": {
+  "chembl_id": "CHEMBL870",
+  "max_phase": "4.0",
+  "pref_name": "ALENDRONIC ACID",
+  "smiles": "NCCCC(O)(P(=O)(O)O)P(=O)(O)O"
+ },
+ "Aniline": {
+  "chembl_id": "CHEMBL538",
+  "max_phase": null,
+  "pref_name": "ANILINE",
+  "smiles": "Nc1ccccc1"
+ },
+ "Aprepitant": {
+  "chembl_id": "CHEMBL1471",
+  "max_phase": "4.0",
+  "pref_name": "APREPITANT",
+  "smiles": "C[C@@H](O[C@H]1OCCN(Cc2n[nH]c(=O)[nH]2)[C@H]1c1ccc(F)cc1)c1cc(C(F)(F)F)cc(C(F)(F)F)c1"
+ },
+ "Asciminib": {
+  "chembl_id": "CHEMBL4208229",
+  "max_phase": "4.0",
+  "pref_name": "ASCIMINIB",
+  "smiles": "O=C(Nc1ccc(OC(F)(F)Cl)cc1)c1cnc(N2CC[C@@H](O)C2)c(-c2cc[nH]n2)c1"
+ },
+ "Ataluren": {
+  "chembl_id": "CHEMBL256997",
+  "max_phase": "4.0",
+  "pref_name": "ATALUREN",
+  "smiles": "O=C(O)c1cccc(-c2noc(-c3ccccc3F)n2)c1"
+ },
+ "Atazanavir": {
+  "chembl_id": "CHEMBL1163",
+  "max_phase": "4.0",
+  "pref_name": "ATAZANAVIR",
+  "smiles": "COC(=O)N[C@H](C(=O)N[C@@H](Cc1ccccc1)[C@@H](O)CN(Cc1ccc(-c2ccccn2)cc1)NC(=O)[C@@H](NC(=O)OC)C(C)(C)C)C(C)(C)C"
+ },
+ "Avagacestat": {
+  "chembl_id": "CHEMBL1090771",
+  "max_phase": "2.0",
+  "pref_name": "AVAGACESTAT",
+  "smiles": "NC(=O)[C@@H](CCC(F)(F)F)N(Cc1ccc(-c2ncon2)cc1F)S(=O)(=O)c1ccc(Cl)cc1"
+ },
+ "Axitinib": {
+  "chembl_id": "CHEMBL1289926",
+  "max_phase": "4.0",
+  "pref_name": "AXITINIB",
+  "smiles": "CNC(=O)c1ccccc1Sc1ccc2c(/C=C/c3ccccn3)n[nH]c2c1"
+ },
+ "Azilsartan": {
+  "chembl_id": "CHEMBL57242",
+  "max_phase": "3.0",
+  "pref_name": "AZILSARTAN",
+  "smiles": "CCOc1nc2cccc(C(=O)O)c2n1Cc1ccc(-c2ccccc2-c2noc(=O)[nH]2)cc1"
+ },
+ "Baricitinib": {
+  "chembl_id": "CHEMBL2105759",
+  "max_phase": "4.0",
+  "pref_name": "BARICITINIB",
+  "smiles": "CCS(=O)(=O)N1CC(CC#N)(n2cc(-c3ncnc4[nH]ccc34)cn2)C1"
+ },
+ "Bortezomib": {
+  "chembl_id": "CHEMBL325041",
+  "max_phase": "4.0",
+  "pref_name": "BORTEZOMIB",
+  "smiles": "CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O"
+ },
+ "Brigatinib": {
+  "chembl_id": "CHEMBL3545311",
+  "max_phase": "4.0",
+  "pref_name": "BRIGATINIB",
+  "smiles": "COc1cc(N2CCC(N3CCN(C)CC3)CC2)ccc1Nc1ncc(Cl)c(Nc2ccccc2P(C)(C)=O)n1"
+ },
+ "Celecoxib": {
+  "chembl_id": "CHEMBL118",
+  "max_phase": "4.0",
+  "pref_name": "CELECOXIB",
+  "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1"
+ },
+ "Ceralasertib": {
+  "chembl_id": "CHEMBL4285417",
+  "max_phase": "3.0",
+  "pref_name": "CERALASERTIB",
+  "smiles": "C[C@@H]1COCCN1c1cc(C2([S@](C)(=N)=O)CC2)nc(-c2cc[nH]c3nccc2-3)n1"
+ },
+ "Chidamide": {
+  "chembl_id": "CHEMBL3621988",
+  "max_phase": "3.0",
+  "pref_name": "TUCIDINOSTAT",
+  "smiles": "Nc1cc(F)ccc1NC(=O)c1ccc(CNC(=O)/C=C/c2cccnc2)cc1"
+ },
+ "Cimetidine": {
+  "chembl_id": "CHEMBL30",
+  "max_phase": "4.0",
+  "pref_name": "CIMETIDINE",
+  "smiles": "CN/C(=N\\CCSCc1nc[nH]c1C)NC#N"
+ },
+ "Clioquinol": {
+  "chembl_id": "CHEMBL497",
+  "max_phase": "4.0",
+  "pref_name": "CLIOQUINOL",
+  "smiles": "Oc1c(I)cc(Cl)c2cccnc12"
+ },
+ "Clopidogrel": {
+  "chembl_id": "CHEMBL1771",
+  "max_phase": "4.0",
+  "pref_name": "CLOPIDOGREL",
+  "smiles": "COC(=O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1"
+ },
+ "Crisaborole": {
+  "chembl_id": "CHEMBL484785",
+  "max_phase": "4.0",
+  "pref_name": "CRISABOROLE",
+  "smiles": "N#Cc1ccc(Oc2ccc3c(c2)COB3O)cc1"
+ },
+ "Crizotinib": {
+  "chembl_id": "CHEMBL601719",
+  "max_phase": "4.0",
+  "pref_name": "CRIZOTINIB",
+  "smiles": "C[C@@H](Oc1cc(-c2cnn(C3CCNCC3)c2)cnc1N)c1c(Cl)ccc(F)c1Cl"
+ },
+ "Dabrafenib": {
+  "chembl_id": "CHEMBL2028663",
+  "max_phase": "4.0",
+  "pref_name": "DABRAFENIB",
+  "smiles": "CC(C)(C)c1nc(-c2cccc(NS(=O)(=O)c3c(F)cccc3F)c2F)c(-c2ccnc(N)n2)s1"
+ },
+ "Dapsone": {
+  "chembl_id": "CHEMBL1043",
+  "max_phase": "4.0",
+  "pref_name": "DAPSONE",
+  "smiles": "Nc1ccc(S(=O)(=O)c2ccc(N)cc2)cc1"
+ },
+ "Darunavir": {
+  "chembl_id": "CHEMBL1323",
+  "max_phase": "4.0",
+  "pref_name": "DARUNAVIR",
+  "smiles": "CC(C)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CO[C@H]2OCC[C@H]21)S(=O)(=O)c1ccc(N)cc1"
+ },
+ "Dasatinib": {
+  "chembl_id": "CHEMBL5416410",
+  "max_phase": "4.0",
+  "pref_name": "DASATINIB",
+  "smiles": "Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1.O"
+ },
+ "Deferiprone": {
+  "chembl_id": "CHEMBL70927",
+  "max_phase": "4.0",
+  "pref_name": "DEFERIPRONE",
+  "smiles": "Cc1c(O)c(=O)ccn1C"
+ },
+ "Deucravacitinib": {
+  "chembl_id": "CHEMBL4435170",
+  "max_phase": "4.0",
+  "pref_name": "DEUCRAVACITINIB",
+  "smiles": "[2H]C([2H])([2H])NC(=O)c1nnc(NC(=O)C2CC2)cc1Nc1cccc(-c2ncn(C)n2)c1OC"
+ },
+ "Deutetrabenazine": {
+  "chembl_id": "CHEMBL3137326",
+  "max_phase": "4.0",
+  "pref_name": "DEUTETRABENAZINE",
+  "smiles": "[2H]C([2H])([2H])Oc1cc2c(cc1OC([2H])([2H])[2H])C1CC(=O)C(CC(C)C)CN1CC2"
+ },
+ "Duloxetine": {
+  "chembl_id": "CHEMBL1175",
+  "max_phase": "4.0",
+  "pref_name": "DULOXETINE",
+  "smiles": "CNCC[C@H](Oc1cccc2ccccc12)c1cccs1"
+ },
+ "Entinostat": {
+  "chembl_id": "CHEMBL27759",
+  "max_phase": "3.0",
+  "pref_name": "ENTINOSTAT",
+  "smiles": "Nc1ccccc1NC(=O)c1ccc(CNC(=O)OCc2cccnc2)cc1"
+ },
+ "Enzalutamide": {
+  "chembl_id": "CHEMBL1082407",
+  "max_phase": "4.0",
+  "pref_name": "ENZALUTAMIDE",
+  "smiles": "CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F"
+ },
+ "Erlotinib": {
+  "chembl_id": "CHEMBL553",
+  "max_phase": "4.0",
+  "pref_name": "ERLOTINIB",
+  "smiles": "C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1"
+ },
+ "Esomeprazole": {
+  "chembl_id": "CHEMBL1201320",
+  "max_phase": "4.0",
+  "pref_name": "ESOMEPRAZOLE",
+  "smiles": "COc1ccc2[nH]c([S@@+]([O-])Cc3ncc(C)c(OC)c3C)nc2c1"
+ },
+ "Ezetimibe": {
+  "chembl_id": "CHEMBL1138",
+  "max_phase": "4.0",
+  "pref_name": "EZETIMIBE",
+  "smiles": "O=C1[C@H](CC[C@H](O)c2ccc(F)cc2)[C@@H](c2ccc(O)cc2)N1c1ccc(F)cc1"
+ },
+ "Fipronil": {
+  "chembl_id": "CHEMBL101326",
+  "max_phase": "-1.0",
+  "pref_name": "FIPRONIL",
+  "smiles": "N#Cc1nn(-c2c(Cl)cc(C(F)(F)F)cc2Cl)c(N)c1[S+]([O-])C(F)(F)F"
+ },
+ "Fulvestrant": {
+  "chembl_id": "CHEMBL1358",
+  "max_phase": "4.0",
+  "pref_name": "FULVESTRANT",
+  "smiles": "C[C@]12CC[C@@H]3c4ccc(O)cc4C[C@@H](CCCCCCCCC[S+]([O-])CCCC(F)(F)C(F)(F)F)[C@H]3[C@@H]1CC[C@@H]2O"
+ },
+ "Furosemide": {
+  "chembl_id": "CHEMBL35",
+  "max_phase": "4.0",
+  "pref_name": "FUROSEMIDE",
+  "smiles": "NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl"
+ },
+ "Gefitinib": {
+  "chembl_id": "CHEMBL939",
+  "max_phase": "4.0",
+  "pref_name": "GEFITINIB",
+  "smiles": "COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1"
+ },
+ "Imatinib": {
+  "chembl_id": "CHEMBL941",
+  "max_phase": "4.0",
+  "pref_name": "IMATINIB",
+  "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+ },
+ "Ivacaftor": {
+  "chembl_id": "CHEMBL2010601",
+  "max_phase": "4.0",
+  "pref_name": "IVACAFTOR",
+  "smiles": "CC(C)(C)c1cc(C(C)(C)C)c(NC(=O)c2c[nH]c3ccccc3c2=O)cc1O"
+ },
+ "Ixazomib": {
+  "chembl_id": "CHEMBL2141296",
+  "max_phase": "3.0",
+  "pref_name": "IXAZOMIB",
+  "smiles": "CC(C)C[C@H](NC(=O)CNC(=O)c1cc(Cl)ccc1Cl)B(O)O"
+ },
+ "Letrozole": {
+  "chembl_id": "CHEMBL1444",
+  "max_phase": "4.0",
+  "pref_name": "LETROZOLE",
+  "smiles": "N#Cc1ccc(C(c2ccc(C#N)cc2)n2cncn2)cc1"
+ },
+ "Linezolid": {
+  "chembl_id": "CHEMBL126",
+  "max_phase": "4.0",
+  "pref_name": "LINEZOLID",
+  "smiles": "CC(=O)NC[C@H]1CN(c2ccc(N3CCOCC3)c(F)c2)C(=O)O1"
+ },
+ "Losartan": {
+  "chembl_id": "CHEMBL191",
+  "max_phase": "4.0",
+  "pref_name": "LOSARTAN",
+  "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1"
+ },
+ "Lumacaftor": {
+  "chembl_id": "CHEMBL2103870",
+  "max_phase": "4.0",
+  "pref_name": "LUMACAFTOR",
+  "smiles": "Cc1ccc(NC(=O)C2(c3ccc4c(c3)OC(F)(F)O4)CC2)nc1-c1cccc(C(=O)O)c1"
+ },
+ "Mirabegron": {
+  "chembl_id": "CHEMBL2095212",
+  "max_phase": "4.0",
+  "pref_name": "MIRABEGRON",
+  "smiles": "Nc1nc(CC(=O)Nc2ccc(CCNC[C@H](O)c3ccccc3)cc2)cs1"
+ },
+ "Modafinil": {
+  "chembl_id": "CHEMBL1373",
+  "max_phase": "4.0",
+  "pref_name": "MODAFINIL",
+  "smiles": "NC(=O)C[S+]([O-])C(c1ccccc1)c1ccccc1"
+ },
+ "Navarixin": {
+  "chembl_id": "CHEMBL2103864",
+  "max_phase": "2.0",
+  "pref_name": "NAVARIXIN",
+  "smiles": "CC[C@@H](Nc1c(Nc2cccc(C(=O)N(C)C)c2O)c(=O)c1=O)c1ccc(C)o1.O"
+ },
+ "Nizatidine": {
+  "chembl_id": "CHEMBL3183075",
+  "max_phase": "4.0",
+  "pref_name": "NIZATIDINE",
+  "smiles": "CNC(=C[N+](=O)[O-])NCCSCc1csc(CN(C)C)n1"
+ },
+ "Odanacatib": {
+  "chembl_id": "CHEMBL481611",
+  "max_phase": "3.0",
+  "pref_name": "ODANACATIB",
+  "smiles": "CC(C)(F)C[C@H](N[C@@H](c1ccc(-c2ccc(S(C)(=O)=O)cc2)cc1)C(F)(F)F)C(=O)NC1(C#N)CC1"
+ },
+ "Osimertinib": {
+  "chembl_id": "CHEMBL3353410",
+  "max_phase": "4.0",
+  "pref_name": "OSIMERTINIB",
+  "smiles": "C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C"
+ },
+ "Oxaprozin": {
+  "chembl_id": "CHEMBL1071",
+  "max_phase": "4.0",
+  "pref_name": "OXAPROZIN",
+  "smiles": "O=C(O)CCc1nc(-c2ccccc2)c(-c2ccccc2)o1"
+ },
+ "Ozanimod": {
+  "chembl_id": "CHEMBL3707247",
+  "max_phase": "4.0",
+  "pref_name": "OZANIMOD",
+  "smiles": "CC(C)Oc1ccc(-c2nc(-c3cccc4c3CC[C@@H]4NCCO)no2)cc1C#N"
+ },
+ "Pantoprazole": {
+  "chembl_id": "CHEMBL1502",
+  "max_phase": "4.0",
+  "pref_name": "PANTOPRAZOLE",
+  "smiles": "COc1ccnc(C[S+]([O-])c2nc3cc(OC(F)F)ccc3[nH]2)c1OC"
+ },
+ "Pazopanib": {
+  "chembl_id": "CHEMBL477772",
+  "max_phase": "4.0",
+  "pref_name": "PAZOPANIB",
+  "smiles": "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O"
+ },
+ "Pioglitazone": {
+  "chembl_id": "CHEMBL595",
+  "max_phase": "4.0",
+  "pref_name": "PIOGLITAZONE",
+  "smiles": "CCc1ccc(CCOc2ccc(CC3SC(=O)NC3=O)cc2)nc1"
+ },
+ "Pirfenidone": {
+  "chembl_id": "CHEMBL1256391",
+  "max_phase": "4.0",
+  "pref_name": "PIRFENIDONE",
+  "smiles": "Cc1ccc(=O)n(-c2ccccc2)c1"
+ },
+ "Ponatinib": {
+  "chembl_id": "CHEMBL1171837",
+  "max_phase": "4.0",
+  "pref_name": "PONATINIB",
+  "smiles": "Cc1ccc(C(=O)Nc2ccc(CN3CCN(C)CC3)c(C(F)(F)F)c2)cc1C#Cc1cnc2cccnn12"
+ },
+ "Raltegravir": {
+  "chembl_id": "CHEMBL254316",
+  "max_phase": "4.0",
+  "pref_name": "RALTEGRAVIR",
+  "smiles": "Cc1nnc(C(=O)NC(C)(C)c2nc(C(=O)NCc3ccc(F)cc3)c(O)c(=O)n2C)o1"
+ },
+ "Ranitidine": {
+  "chembl_id": "CHEMBL1790041",
+  "max_phase": "4.0",
+  "pref_name": "RANITIDINE",
+  "smiles": "CNC(=C[N+](=O)[O-])NCCSCc1ccc(CN(C)C)o1"
+ },
+ "Ribociclib": {
+  "chembl_id": "CHEMBL3545110",
+  "max_phase": "4.0",
+  "pref_name": "RIBOCICLIB",
+  "smiles": "CN(C)C(=O)c1cc2cnc(Nc3ccc(N4CCNCC4)cn3)nc2n1C1CCCC1"
+ },
+ "Rilpivirine": {
+  "chembl_id": "CHEMBL175691",
+  "max_phase": "4.0",
+  "pref_name": "RILPIVIRINE",
+  "smiles": "Cc1cc(/C=C/C#N)cc(C)c1Nc1ccnc(Nc2ccc(C#N)cc2)n1"
+ },
+ "Riluzole": {
+  "chembl_id": "CHEMBL744",
+  "max_phase": "4.0",
+  "pref_name": "RILUZOLE",
+  "smiles": "Nc1nc2ccc(OC(F)(F)F)cc2s1"
+ },
+ "Ritonavir": {
+  "chembl_id": "CHEMBL163",
+  "max_phase": "4.0",
+  "pref_name": "RITONAVIR",
+  "smiles": "CC(C)c1nc(CN(C)C(=O)N[C@H](C(=O)N[C@@H](Cc2ccccc2)C[C@H](O)[C@H](Cc2ccccc2)NC(=O)OCc2cncs2)C(C)C)cs1"
+ },
+ "Roflumilast": {
+  "chembl_id": "CHEMBL193240",
+  "max_phase": "4.0",
+  "pref_name": "ROFLUMILAST",
+  "smiles": "O=C(Nc1c(Cl)cncc1Cl)c1ccc(OC(F)F)c(OCC2CC2)c1"
+ },
+ "Rosiglitazone": {
+  "chembl_id": "CHEMBL121",
+  "max_phase": "4.0",
+  "pref_name": "ROSIGLITAZONE",
+  "smiles": "CN(CCOc1ccc(CC2SC(=O)NC2=O)cc1)c1ccccn1"
+ },
+ "Rupatadine": {
+  "chembl_id": "CHEMBL91397",
+  "max_phase": "4.0",
+  "pref_name": "RUPATADINE",
+  "smiles": "Cc1cncc(CN2CCC(=C3c4ccc(Cl)cc4CCc4cccnc43)CC2)c1"
+ },
+ "Ruxolitinib": {
+  "chembl_id": "CHEMBL1789941",
+  "max_phase": "4.0",
+  "pref_name": "RUXOLITINIB",
+  "smiles": "N#CC[C@H](C1CCCC1)n1cc(-c2ncnc3[nH]ccc23)cn1"
+ },
+ "Salbutamol": {
+  "chembl_id": "CHEMBL714",
+  "max_phase": "4.0",
+  "pref_name": "ALBUTEROL",
+  "smiles": "CC(C)(C)NCC(O)c1ccc(O)c(CO)c1"
+ },
+ "Saquinavir": {
+  "chembl_id": "CHEMBL114",
+  "max_phase": "4.0",
+  "pref_name": "SAQUINAVIR",
+  "smiles": "CC(C)(C)NC(=O)[C@@H]1C[C@@H]2CCCC[C@@H]2CN1C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)[C@H](CC(N)=O)NC(=O)c1ccc2ccccc2n1"
+ },
+ "Simeprevir": {
+  "chembl_id": "CHEMBL501849",
+  "max_phase": "4.0",
+  "pref_name": "SIMEPREVIR",
+  "smiles": "COc1ccc2c(O[C@@H]3C[C@H]4C(=O)N[C@]5(C(=O)NS(=O)(=O)C6CC6)C[C@H]5/C=C\\CCCCN(C)C(=O)[C@@H]4C3)cc(-c3nc(C(C)C)cs3)nc2c1C"
+ },
+ "Sitagliptin": {
+  "chembl_id": "CHEMBL1422",
+  "max_phase": "4.0",
+  "pref_name": "SITAGLIPTIN",
+  "smiles": "N[C@@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F"
+ },
+ "Sorafenib": {
+  "chembl_id": "CHEMBL1336",
+  "max_phase": "4.0",
+  "pref_name": "SORAFENIB",
+  "smiles": "CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)cc2)ccn1"
+ },
+ "Sotalol": {
+  "chembl_id": "CHEMBL471",
+  "max_phase": "4.0",
+  "pref_name": "SOTALOL",
+  "smiles": "CC(C)NCC(O)c1ccc(NS(C)(=O)=O)cc1"
+ },
+ "Taurine": {
+  "chembl_id": "CHEMBL239243",
+  "max_phase": "3.0",
+  "pref_name": "TAURINE",
+  "smiles": "NCCS(=O)(=O)O"
+ },
+ "Tavaborole": {
+  "chembl_id": "CHEMBL443052",
+  "max_phase": "4.0",
+  "pref_name": "TAVABOROLE",
+  "smiles": "OB1OCc2cc(F)ccc21"
+ },
+ "Tenofovir": {
+  "chembl_id": "CHEMBL3989702",
+  "max_phase": "3.0",
+  "pref_name": "TENOFOVIR",
+  "smiles": "C[C@H](Cn1cnc2c(N)ncnc21)OCP(=O)(O)O.O"
+ },
+ "Ticagrelor": {
+  "chembl_id": "CHEMBL398435",
+  "max_phase": "4.0",
+  "pref_name": "TICAGRELOR",
+  "smiles": "CCCSc1nc(N[C@@H]2C[C@H]2c2ccc(F)c(F)c2)c2nnn([C@@H]3C[C@H](OCCO)[C@@H](O)[C@H]3O)c2n1"
+ },
+ "Trametinib": {
+  "chembl_id": "CHEMBL2103875",
+  "max_phase": "4.0",
+  "pref_name": "TRAMETINIB",
+  "smiles": "CC(=O)Nc1cccc(-n2c(=O)n(C3CC3)c(=O)c3c(Nc4ccc(I)cc4F)n(C)c(=O)c(C)c32)c1"
+ },
+ "Troglitazone": {
+  "chembl_id": "CHEMBL408",
+  "max_phase": "4.0",
+  "pref_name": "TROGLITAZONE",
+  "smiles": "Cc1c(C)c2c(c(C)c1O)CCC(C)(COc1ccc(CC3SC(=O)NC3=O)cc1)O2"
+ },
+ "Vaborbactam": {
+  "chembl_id": "CHEMBL3317857",
+  "max_phase": "4.0",
+  "pref_name": "VABORBACTAM",
+  "smiles": "O=C(O)C[C@@H]1CC[C@H](NC(=O)Cc2cccs2)B(O)O1"
+ },
+ "Vemurafenib": {
+  "chembl_id": "CHEMBL1229517",
+  "max_phase": "4.0",
+  "pref_name": "VEMURAFENIB",
+  "smiles": "CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(Cl)cc4)cc23)c1F"
+ },
+ "Venetoclax": {
+  "chembl_id": "CHEMBL3137309",
+  "max_phase": "4.0",
+  "pref_name": "VENETOCLAX",
+  "smiles": "CC1(C)CCC(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(NCC5CCOCC5)c([N+](=O)[O-])c4)c(Oc4cnc5[nH]ccc5c4)c3)CC2)=C(c2ccc(Cl)cc2)C1"
+ },
+ "Vismodegib": {
+  "chembl_id": "CHEMBL473417",
+  "max_phase": "4.0",
+  "pref_name": "VISMODEGIB",
+  "smiles": "CS(=O)(=O)c1ccc(C(=O)Nc2ccc(Cl)c(-c3ccccn3)c2)c(Cl)c1"
+ },
+ "Vistusertib": {
+  "chembl_id": "CHEMBL2336325",
+  "max_phase": "2.0",
+  "pref_name": "VISTUSERTIB",
+  "smiles": "CNC(=O)c1cccc(-c2ccc3c(N4CCOC[C@@H]4C)nc(N4CCOC[C@@H]4C)nc3n2)c1"
+ },
+ "Vorinostat": {
+  "chembl_id": "CHEMBL98",
+  "max_phase": "4.0",
+  "pref_name": "VORINOSTAT",
+  "smiles": "O=C(CCCCCCC(=O)Nc1ccccc1)NO"
+ },
+ "Zibotentan": {
+  "chembl_id": "CHEMBL1628688",
+  "max_phase": "3.0",
+  "pref_name": "ZIBOTENTAN",
+  "smiles": "COc1nc(C)cnc1NS(=O)(=O)c1cccnc1-c1ccc(-c2nnco2)cc1"
+ },
+ "Zileuton": {
+  "chembl_id": "CHEMBL93",
+  "max_phase": "4.0",
+  "pref_name": "ZILEUTON",
+  "smiles": "CC(c1cc2ccccc2s1)N(O)C(N)=O"
+ }
+}

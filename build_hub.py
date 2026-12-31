@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 import json
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 from rdkit import Chem
 from rdkit.Chem import Descriptors, Crippen, rdMolDescriptors, QED
@@ -79,6 +80,98 @@ def mol_to_svg(smiles: str, width: int = 180, height: int = 115) -> str:
     if svg.startswith("<?xml"):
         svg = svg.split("?>", 1)[1].strip()
     return svg
+
+
+def drug_to_svg(smiles: str, highlight: list, role: str = "carrier",
+                width: int = 300, height: int = 190) -> str:
+    """Draw a whole drug, with the bioisostere fragment picked out.
+
+    `highlight` is the atom-index match from drug_structures.match_fragment.
+    Highlighting the bonds as well as the atoms is what makes the group read as
+    a group rather than as scattered coloured dots.
+    """
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"Invalid drug SMILES: {smiles}")
+    rdMolDraw2D.PrepareMolForDrawing(mol)
+    atoms = list(highlight or [])
+    bonds = [b.GetIdx() for b in mol.GetBonds()
+             if b.GetBeginAtomIdx() in atoms and b.GetEndAtomIdx() in atoms]
+    drawer = rdMolDraw2D.MolDraw2DSVG(width, height)
+    opts = drawer.drawOptions()
+    opts.clearBackground = False
+    opts.bondLineWidth = 1.5
+    opts.padding = 0.10
+    opts.highlightRadius = 0.32
+    # Amber for the group this row installs, blue for the group it replaces:
+    # the two mean opposite things and must not look alike.
+    colour = (0.99, 0.80, 0.33) if role == "carrier" else (0.62, 0.78, 0.99)
+    drawer.DrawMolecule(
+        mol,
+        highlightAtoms=atoms,
+        highlightBonds=bonds,
+        highlightAtomColors={i: colour for i in atoms},
+        highlightBondColors={i: colour for i in bonds},
+    )
+    drawer.FinishDrawing()
+    svg = drawer.GetDrawingText()
+    if svg.startswith("<?xml"):
+        svg = svg.split("?>", 1)[1].strip()
+    return svg
+
+
+@lru_cache(maxsize=1)
+def _drug_cache() -> dict:
+    from drug_structures import load_cache
+
+    return load_cache()
+
+
+def build_case_structures(entry: dict, cases: tuple) -> list:
+    """Resolved structures for the drugs this row's cases name.
+
+    A drug is only attached once its structure is shown to contain this row's
+    replacement group. That check is the point: the case sentences were written
+    by a model, and a named drug that does not contain the claimed fragment is
+    a fabricated case, not a rendering problem. Those are dropped here and
+    reported by `python3 drug_structures.py --audit`.
+    """
+    from drug_structures import classify, mentions_in
+
+    cache = _drug_cache()
+    if not cache:
+        return []
+
+    out, seen = [], set()
+    fields = (("success", cases[0]), ("failure", cases[1]),
+              ("drug", entry.get("drug_case") or ""))
+    for kind, text in fields:
+        for name in mentions_in(text):
+            rec = cache.get(name)
+            if not rec or name in seen:
+                continue
+            seen.add(name)
+            # role None means neither group is in the molecule, so the case
+            # sentence asserts a link the structures do not support: show
+            # nothing. An empty atom list means the match needed tautomer
+            # canonicalization, after which indices no longer map back, so the
+            # drug is drawn without a highlight rather than with a wrong one.
+            role, atoms = classify(rec["smiles"], entry)
+            if role is None:
+                continue
+            out.append({
+                "name": name,
+                "kind": kind,
+                "role": role,
+                "group": entry["replacement_name"] if role == "carrier"
+                         else entry["original_name"],
+                "chembl_id": rec["chembl_id"],
+                "pref_name": rec["pref_name"],
+                "max_phase": rec.get("max_phase"),
+                "smiles": rec["smiles"],
+                "svg": drug_to_svg(rec["smiles"], atoms, role=role),
+            })
+    return out
 
 
 def calc_props(smiles: str) -> dict:
@@ -243,6 +336,7 @@ def enrich_kb():
 
         assert item["id"] in CASES_BY_ID, f"Missing success/failure case for {item['id']}"
         entry["success_case"], entry["failure_case"] = CASES_BY_ID[item["id"]]
+        entry["case_structures"] = build_case_structures(entry, CASES_BY_ID[item["id"]])
         entry["delta_mw"] = round(p_repl["MW"] - p_orig["MW"], 1)
         entry["delta_clogp"] = round(p_repl["cLogP"] - p_orig["cLogP"], 2)
         entry["delta_tpsa"] = round(p_repl["TPSA"] - p_orig["TPSA"], 1)

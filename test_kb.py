@@ -102,6 +102,87 @@ def test_every_row_has_evidence():
               f"{item['id']}: tier A with no citation")
 
 
+def test_fragment_matcher_sees_bracketed_dummies():
+    """A fragment written [1*]...[2*] must match as well as one written *.
+
+    RDKit's makeDummiesQueries converts only dummy atoms with NO isotope
+    label, so `[1*]` and `[2*]` survive as literal isotope-labelled dummies
+    and match nothing -- silently, as a zero-hit result indistinguishable
+    from a genuinely absent group. That made the first audit report ritonavir
+    as not containing a thiazole and dapsone as not containing a sulfone.
+    These are the cases that caught it.
+    """
+    from drug_structures import match_fragment
+
+    present = [
+        ("ritonavir", "CC(C)c1nc(CN(C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](Cc2ccccc2)"
+                      "C[C@H](O)[C@H](Cc2ccccc2)NC(=O)OCc2cncs2)cs1",
+         "[1*]c1csc([2*])n1", "thiazole"),
+        ("dapsone", "Nc1ccc(S(=O)(=O)c2ccc(N)cc2)cc1", "[1*]S(=O)(=O)[2*]", "sulfone"),
+        ("losartan", "CCCCc1nc(Cl)c(CO)n1Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1",
+         "*c1nnn[nH]1", "tetrazole"),
+        # Charge-separated sulfoxide: ChEMBL writes [S+][O-], we write S(=O).
+        ("esomeprazole", "COc1ccc2[nH]c([S@@+]([O-])Cc3ncc(C)c(OC)c3C)nc2c1",
+         "[1*]S(=O)[2*]", "sulfoxide"),
+        # Cyanoguanidine, drawn with the double bond on the other nitrogen.
+        ("cimetidine", "CN/C(=N\\CCSCc1nc[nH]c1C)NC#N", "[1*]NC(=NC#N)N[2*]", "cyanoguanidine"),
+    ]
+    for name, smiles, frag, label in present:
+        check(match_fragment(smiles, frag) is not None,
+              f"{label} should be found in {name}")
+
+    # Negative controls: a matcher that says yes to everything proves nothing.
+    absent = [
+        ("celecoxib", "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+         "*c1nnn[nH]1", "tetrazole"),
+        ("aspirin", "CC(=O)Oc1ccccc1C(=O)O", "[1*]C12CC([2*])(C1)C2", "BCP"),
+    ]
+    for name, smiles, frag, label in absent:
+        check(match_fragment(smiles, frag) is None,
+              f"{label} must NOT be found in {name}")
+
+
+def test_case_structures_are_real_matches():
+    """Every drug drawn on a card must actually contain the group it claims.
+
+    Reads the generated index.html rather than ALL_KB: case_structures is added
+    by enrich_kb(), so the raw rows do not carry it and checking them would
+    silently pass without testing anything.
+    """
+    import json
+    import re
+    from pathlib import Path
+
+    from drug_structures import classify
+
+    here = Path(__file__).resolve().parent
+    page, cache_path = here / "index.html", here / "drug_structures.json"
+    if not page.exists() or not cache_path.exists():
+        check(False, "index.html / drug_structures.json missing; run the build first")
+        return
+    cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    match = re.search(r"const HUB_DATA = (\{.*?\});\n", page.read_text(encoding="utf-8"), re.S)
+    check(match is not None, "could not find HUB_DATA in index.html")
+    if match is None:
+        return
+    shipped = json.loads(match.group(1))["kb"]
+    by_id = {item["id"]: item for item in ALL_KB}
+
+    drawn = 0
+    for row in shipped:
+        for drug in row.get("case_structures") or []:
+            drawn += 1
+            rec = cache.get(drug["name"])
+            check(rec is not None, f"{row['id']}: {drug['name']} not in cache")
+            if rec is None:
+                continue
+            role, _atoms = classify(rec["smiles"], by_id[row["id"]])
+            check(role == drug["role"],
+                  f"{row['id']}/{drug['name']}: shipped as {drug['role']!r} "
+                  f"but recomputes as {role!r}")
+    check(drawn > 0, "no drug structures shipped at all -- did the build run?")
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in tests:

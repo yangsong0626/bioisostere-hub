@@ -349,6 +349,40 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 
   /* --- Evidence layer: computed facts must not look like asserted ones --- */
+  .drug-strip {
+    margin: 10px 0 4px;
+    padding: 10px 12px;
+    background: #fffdf5;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+  }
+  .drug-strip-head { font-size: 12px; color: #92400e; margin-bottom: 8px; }
+  .drug-strip-head .key { margin-left: 10px; font-weight: 600; white-space: nowrap; }
+  .drug-strip-head .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+                         margin-right: 3px; vertical-align: baseline; }
+  .sw-carrier { background: #fdcc54; }
+  .sw-parent  { background: #9ec7fd; }
+  .drug-role { font-size: 10px; color: #6b7280; }
+  .drug-card.role-parent { border-color: #dbeafe; background: #fbfdff; }
+  .drug-strip-note { display: block; color: #a16207; font-size: 11px; margin-top: 2px; font-weight: 400; }
+  .drug-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .drug-card {
+    margin: 0;
+    background: #fff;
+    border: 1px solid #fef3c7;
+    border-radius: 6px;
+    padding: 4px 6px 2px;
+    flex: 0 1 auto;
+  }
+  .drug-card svg { display: block; max-width: 100%; height: auto; }
+  .drug-card figcaption {
+    display: flex; align-items: baseline; gap: 6px; justify-content: center;
+    font-size: 11px; padding: 2px 0 4px;
+  }
+  .drug-name { font-weight: 700; color: #1f2937; }
+  .drug-id { color: #2563eb; text-decoration: none; font-family: ui-monospace, monospace; }
+  .drug-id:hover { text-decoration: underline; }
+
   .narrative-group {
     border: 1px dashed #cbd5e1;
     border-radius: 7px;
@@ -796,6 +830,32 @@ const NARRATIVE_DISCLAIMER = __NARRATIVE_DISCLAIMER__;
    verify_refs.py. Nothing bibliographic is hand-typed in this repo. Tier C
    means the original citation could not be reproduced -- go check it yourself
    before you put the molecule in a deck. */
+function renderCaseStructures(item) {
+  const list = item.case_structures || [];
+  if (!list.length) return '';
+  const cards = list.map(d => `
+    <figure class="drug-card role-${d.role}">
+      <div class="drug-pic">${d.svg}</div>
+      <figcaption>
+        <span class="drug-name">${d.name}</span>
+        <a class="drug-id" href="https://www.ebi.ac.uk/chembl/compound_report_card/${d.chembl_id}/"
+           target="_blank" rel="noopener" title="在 ChEMBL 查看该化合物">${d.chembl_id}</a>
+        <span class="drug-role">${d.role === 'carrier' ? '含等排体' : '母体 · 含原基团'}</span>
+      </figcaption>
+    </figure>`).join('');
+  const hasParent = list.some(d => d.role === 'parent');
+  return `
+    <div class="drug-strip">
+      <div class="drug-strip-head">案例药物结构
+        <span class="key"><i class="sw sw-carrier"></i>本行等排体</span>
+        ${hasParent ? '<span class="key"><i class="sw sw-parent"></i>被替换掉的原基团</span>' : ''}
+        <span class="drug-strip-note">结构取自 ChEMBL，高亮由 RDKit 子结构匹配确定。
+          案例里提到、但两个基团都不含的药不会画在这里——那种关联结构不支持。</span>
+      </div>
+      <div class="drug-row">${cards}</div>
+    </div>`;
+}
+
 function tierBadge(tier) {
   const t = TIERS[tier];
   if (!t) return '';
@@ -1128,6 +1188,7 @@ function renderCards() {
             <div class="tradeoff-box pros-box"><strong>优势：</strong>${item.pros}</div>
             <div class="tradeoff-box cons-box"><strong>风险 / Trade-off：</strong>${item.cons}</div>
             <div class="case-success"><strong>✅ 成功案例：</strong>${item.success_case || item.drug_case}</div>
+            ${renderCaseStructures(item)}
             <div class="case-failure"><strong>❌ 失败 / 失灵案例：</strong>${item.failure_case || item.cons}</div>
           </div>
           ${renderEvidence(item)}
