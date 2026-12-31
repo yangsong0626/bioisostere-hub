@@ -56,6 +56,7 @@ python3 build_webapp.py   # 3. 打包 index.html
 | `kb_curated_2026.py` | 7 组 2026 新增条目，全部 A 级：有一手文献、有 DOI、有公开合成路线 |
 | `references.py` | **引文登记表 + 证据分级**：每条引文只存 DOI，书目信息一律不手写 |
 | `quarantine.md` | 被移出主库的 9 条及其逐条理由（数据仍在 `kb_*.py`，可恢复） |
+| `suggest.py` | **输入你自己的分子**，列出所有可用改造及其在该分子上的真实 Δ 值 |
 | `drug_structures.py` | 案例药物 → ChEMBL 结构 → RDKit 子结构匹配；`--audit` 出报告 |
 | `drug_structures.json` | 解析好的药物结构缓存（构建输入，可用 `--check` 验证是否过期） |
 | `verify_refs.py` | **把每个 DOI 拿到 Crossref 复核**，解析出作者/期刊/年卷页写入 `references_resolved.json` |
@@ -101,6 +102,31 @@ python3 verify_refs.py           # 解析 + 复核，写入 references_resolved.
 python3 verify_refs.py --check   # 只复核：与缓存不一致就退出码非 0（可接 CI）
 python3 verify_refs.py --offline # 无网络时只校验登记表自身一致性
 ```
+
+---
+
+## 🎯 v2.5：`suggest.py` —— 把你自己的分子丢进去
+
+这个库原来按**官能团**组织：要用它，你得先想好「我要换掉这个羧酸」。
+但问题不是这么到手的。它到手的样子是：DMPK 回来清除率太高、毒理标了个苯胺、
+这个系列被别人的专利卡住了——手里是**一个具体化合物**，想知道这个分子上
+哪里能动、动了之后**它**会变成什么样。
+
+```bash
+python3 suggest.py "CC(C)(C)c1ccc(Nc2ncnc3[nH]ccc23)cc1" --goal metabolism --tier AB
+```
+
+输出的 ΔcLogP 不是片段上的抽象数字，是**在你那个分子上真的做完变换后算的**。
+片段上的 −1.07 和 450 Da 分子上的 −1.07 不是一回事，而后者才决定事情。
+
+每条建议都带证据等级和 DOI，所以排序结果不会悄悄把「发表过的」和「没验证的」混在一起。
+`--sdf` 可以把产物直接导出给对接或建模用。
+
+实现上有个坑值得记：反应 SMARTS 的**左侧必须钉住非连接点原子的连接度**。
+不钉的话，`*C`（甲基）会匹配上 CF₃ 的碳、把氟当成连接点，于是「变换」把分子撕碎——
+塞来昔布上会吐出 9 个产物，其中 `FC(F)F`、`NS(=O)(=O)C(F)F` 这种纯粹是垃圾。
+钉住之后只剩 1 个正确产物。`test_every_transformation_round_trips` 对全部 174 行
+做了往返验证：建一个最小载体分子、跑变换、断言产物真的含有替换片段。
 
 ---
 

@@ -183,6 +183,57 @@ def test_case_structures_are_real_matches():
     check(drawn > 0, "no drug structures shipped at all -- did the build run?")
 
 
+def test_every_transformation_round_trips():
+    """Each row must work as an actual transformation, not just as two drawings.
+
+    suggest.py compiles every row into a mapped reaction SMARTS and runs it on
+    the user's molecule. A row whose SMARTS is malformed, or whose attachment
+    points do not line up between the two sides, would silently produce nothing
+    -- the row would just never be suggested, and nobody would notice.
+
+    So: build the smallest molecule containing the original group (attachment
+    points capped with methyl), run the transformation, and require that the
+    product actually contains the replacement group.
+    """
+    import re
+
+    from rdkit import Chem
+
+    from drug_structures import fragment_query
+    from suggest import reaction_for
+
+    for item in ALL_KB:
+        probe_smiles = re.sub(r"\[\d+\*\]", "C", item["original_smiles"]).replace("*", "C")
+        probe = Chem.MolFromSmiles(probe_smiles)
+        check(probe is not None, f"{item['id']}: probe {probe_smiles!r} does not parse")
+        if probe is None:
+            continue
+
+        rxn = reaction_for(item)
+        check(rxn is not None, f"{item['id']}: could not build a reaction")
+        if rxn is None:
+            continue
+
+        products = []
+        for group in rxn.RunReactants((probe,)):
+            for product in group:
+                try:
+                    Chem.SanitizeMol(product)
+                except Exception:
+                    continue
+                products.append(product)
+        check(bool(products), f"{item['id']}: transformation produced nothing on {probe_smiles}")
+        if not products:
+            continue
+
+        query = fragment_query(item["replacement_smiles"])
+        check(query is not None, f"{item['id']}: replacement does not compile to a query")
+        if query is None:
+            continue
+        check(any(p.HasSubstructMatch(query) for p in products),
+              f"{item['id']}: product lacks the replacement group it installs")
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in tests:
