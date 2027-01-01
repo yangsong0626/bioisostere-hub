@@ -8,6 +8,7 @@ noImplicit=True, so they became bare `[C]` radicals. Single-attachment rows
 using plain `*` were fine, which is exactly why nobody noticed.
 """
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -121,6 +122,92 @@ def test_no_shadowed_registry_keys():
         keys = [k.value for k in node.value.keys if isinstance(k, ast.Constant)]
         dupes = sorted(k for k, n in collections.Counter(keys).items() if n > 1)
         check(not dupes, f"{name} has shadowed key(s): {dupes}")
+
+
+def test_liability_grades_are_derived_not_typed():
+    """Regenerate the liability index and demand the shipped page matches it.
+
+    Every (row, liability) grade in index.html has to fall out of liabilities.py
+    run against the shipped rows. If someone hand-edits a grade into the page,
+    or edits a row's pros/cons so its evidence changes, the two drift apart and
+    this fails. The grade is the whole value of the index -- "measured" next to
+    a row is a claim about a paper -- so it is not allowed to be typed.
+    """
+    import json
+
+    from liabilities import build_index
+
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    shipped = json.loads(re.search(r"const HUB_DATA = (\{.*?\});\n", html, re.S).group(1))
+    rebuilt = build_index(shipped["kb"])
+
+    for liability in shipped["liabilities"]:
+        fresh = {rid: edge["grade"] for rid, edge in rebuilt[liability["id"]]}
+        for row in liability["rows"]:
+            check(
+                row["id"] in fresh,
+                f"{liability['id']}: {row['id']} is on the page but not derivable",
+            )
+            check(
+                fresh.get(row["id"]) == row["grade"],
+                f"{liability['id']}/{row['id']}: page says {row['grade']}, "
+                f"the data says {fresh.get(row['id'])}",
+            )
+        check(
+            len(liability["rows"]) == len(fresh),
+            f"{liability['id']}: page has {len(liability['rows'])} rows, "
+            f"derivation gives {len(fresh)}",
+        )
+
+
+def test_measured_exclusions_still_fire():
+    """Each hand exclusion must still be excluding something.
+
+    MEASURED_EXCLUDE holds the false positives that survived the strict
+    patterns, each with the reason. An entry whose row text has since changed
+    stops matching, and then it is dead text that reads like live policy -- the
+    same failure as a shadowed registry key, which this repo has already been
+    bitten by once. So: every exclusion must name a real row, and that row must
+    still match the pattern it is being excluded from.
+    """
+    import json
+
+    from liabilities import MEASURED_EXCLUDE, MEASURED_RE, _row_text
+
+    # The shipped rows, not ALL_KB: the index grades enriched rows, which carry
+    # evidence_note, and the raw authored rows do not. Reading the raw ones here
+    # made this test report FLAT-11's exclusion as dead when it fires every
+    # build -- the Caco-2 text it excludes lives in that note.
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    shipped = json.loads(re.search(r"const HUB_DATA = (\{.*?\});\n", html, re.S).group(1))
+    rows = {item["id"]: item for item in shipped["kb"]}
+    for (row_id, liability_id), reason in MEASURED_EXCLUDE.items():
+        check(row_id in rows, f"MEASURED_EXCLUDE names unknown row {row_id}")
+        check(bool(reason.strip()), f"{row_id}/{liability_id}: exclusion has no reason")
+        if row_id not in rows:
+            continue
+        pattern = MEASURED_RE.get(liability_id)
+        check(pattern is not None,
+              f"MEASURED_EXCLUDE names unknown liability {liability_id}")
+        if pattern:
+            check(
+                re.search(pattern, _row_text(rows[row_id])) is not None,
+                f"{row_id}/{liability_id}: exclusion no longer matches anything — "
+                f"the row text changed, so this entry is dead. Reason was: {reason}",
+            )
+
+
+def test_liability_caveats_are_fully_formatted():
+    """No {placeholder} may reach the page."""
+    import json
+
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    shipped = json.loads(re.search(r"const HUB_DATA = (\{.*?\});\n", html, re.S).group(1))
+    for liability in shipped["liabilities"]:
+        check(
+            "{" not in liability["caveat"],
+            f"{liability['id']}: caveat still holds an unfilled placeholder",
+        )
 
 
 def test_no_duplicate_pairs_including_quarantine():

@@ -29,6 +29,7 @@ from kb_curated_2026 import CURATED_2026_KB
 from kb_frontier_2026 import FRONTIER_2026_KB
 from kb_cases import CASES_BY_ID
 from geom3d import build_3d_data
+from liabilities import LIABILITIES, build_index
 from references import NARRATIVE_DISCLAIMER, QUARANTINED, TIERS, evidence_for
 
 _ALL_AUTHORED = (CURATED_KB + LITERATURE_MINED_KB + CURATED_2026_KB
@@ -654,6 +655,54 @@ def process_lead_demo(name: str, title: str, description: str, parent_smiles: st
     }
 
 
+def build_liability_index(entries):
+    """The liability-first index: what is wrong with the molecule -> which rows.
+
+    Shipped as part of hub_data so the web app needs no second fetch, and so the
+    grades are fixed at build time by the same code the tests run against. Each
+    liability carries its own caveat, including the three that say outright that
+    this library cannot compute the thing being asked about.
+    """
+    index = build_index(entries)
+    out = []
+    for liability in LIABILITIES:
+        edges = index[liability["id"]]
+        buckets = Counter(edge["grade"] for _, edge in edges)
+        out.append({
+            "id": liability["id"],
+            "name": liability["name"],
+            "arrives_as": liability["arrives_as"],
+            # Counts inside the caveat text are filled from the index that was
+            # just built, never typed. A hand-typed one had already gone stale:
+            # it said 22 rows carried measured microsomal data, a number from an
+            # earlier loose scan that turned out to be mostly false positives.
+            "caveat": liability["caveat"].format(
+                measured=buckets.get("measured", 0),
+                computed=buckets.get("computed", 0),
+                claimed=buckets.get("claimed", 0),
+                total=len(edges),
+            ),
+            "computable": liability["computed_rule"] is not None,
+            "not_a_property": liability.get("not_a_property", False),
+            "counts": {
+                "measured": buckets.get("measured", 0),
+                "computed": buckets.get("computed", 0),
+                "claimed": buckets.get("claimed", 0),
+                "total": len(edges),
+            },
+            "rows": [
+                {
+                    "id": row_id,
+                    "grade": edge["grade"],
+                    "why": edge.get("computed_why"),
+                    "conflict": edge.get("conflict"),
+                }
+                for row_id, edge in edges
+            ],
+        })
+    return out
+
+
 def export_quarantine_md(path: Path):
     """Document what was taken out of the library and why."""
     lines = [
@@ -705,10 +754,12 @@ def main():
         ),
     ]
 
+    liability_index = build_liability_index(kb_entries)
     hub_data = {
         "kb": kb_entries,
         "matrix": OPTIMIZATION_MATRIX,
         "demos": demos,
+        "liabilities": liability_index,
     }
     (BASE_DIR / "hub_data.json").write_text(
         json.dumps(hub_data, ensure_ascii=False), encoding="utf-8"

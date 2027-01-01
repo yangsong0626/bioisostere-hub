@@ -519,6 +519,50 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   /* Matrix Table */
   .matrix-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+
+  /* ---- liability index ---- */
+  .lia-intro { max-width: 1000px; margin: 0 auto 22px; }
+  .lia-intro h2 { font-size: 26px; margin: 0 0 10px; letter-spacing: -0.4px; }
+  .lia-intro p { color: #475569; font-size: 14.4px; line-height: 1.75; margin: 0 0 10px; }
+  .lia-warn { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+              padding: 12px 15px; font-size: 13.4px !important; color: #78350f !important; }
+  .g-measured { background:#dcfce7; color:#14532d; border:1px solid #86efac;
+                border-radius:5px; padding:1px 6px; font-weight:700; font-size:12.2px; }
+  .g-computed { background:#dbeafe; color:#1e3a8a; border:1px solid #93c5fd;
+                border-radius:5px; padding:1px 6px; font-weight:700; font-size:12.2px; }
+  .g-claimed  { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;
+                border-radius:5px; padding:1px 6px; font-weight:700; font-size:12.2px; }
+  .lia-grid { max-width: 1440px; margin: 0 auto; display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .lia-card { background: var(--surface); border: 1px solid var(--border);
+              border-radius: var(--radius); padding: 17px 19px; box-shadow: var(--shadow);
+              cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .lia-card:hover { transform: translateY(-2px); border-color: #94a3b8;
+                    box-shadow: 0 6px 20px rgba(15,23,42,.10); }
+  .lia-card.sel { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+  .lia-card h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .lia-card .arrives { color: #64748b; font-size: 12.8px; line-height: 1.6; margin-bottom: 11px; }
+  .lia-bars { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .lia-nocalc { margin-top: 10px; font-size: 12px; color: #b45309; font-weight: 700; }
+  .lia-detail { max-width: 1440px; margin: 22px auto 0; background: var(--surface);
+                border: 1px solid var(--border); border-radius: var(--radius);
+                padding: 20px 22px; box-shadow: var(--shadow); }
+  .lia-detail .caveat { background:#fff7ed; border-left:4px solid #fb923c;
+                        padding:12px 15px; border-radius:0 8px 8px 0; color:#7c2d12;
+                        font-size:13.2px; line-height:1.72; margin-bottom: 18px; }
+  .lia-bucket-h { font-size:14.4px; font-weight:800; margin:18px 0 9px;
+                  display:flex; align-items:center; gap:9px; }
+  .lia-rows { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:9px; }
+  .lia-row { border:1px solid var(--border); border-radius:9px; padding:10px 12px;
+             font-size:13px; cursor:pointer; background:#fff; }
+  .lia-row:hover { border-color:#94a3b8; background:#f8fafc; }
+  .lia-row .rid { font-family: var(--mono); font-size:11.4px; color:#64748b; }
+  .lia-row .rnm { font-weight:700; margin:2px 0 3px; }
+  .lia-row .rwhy { color:#475569; font-size:12px; font-family: var(--mono); }
+  .lia-row.conflict { border-color:#f87171; background:#fef2f2; }
+  .lia-row .rconf { color:#b91c1c; font-size:12px; margin-top:4px; font-weight:600; }
+  .lia-more { margin-top:10px; }
+  .lia-more summary { cursor:pointer; color:#475569; font-size:13px; font-weight:700; }
   table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.data-table th { background: #f1f5f9; text-align: left; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid var(--border); }
   table.data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -663,12 +707,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="header-top">
     <div class="brand">
       <h1>🧪 药化生物电子等排体工作台 v2.0 · Bioisostere Hub</h1>
-      <p>176 组等排体全库（含 20 组理论化学/药化原创）· 3D 出口向量叠合 · 场景预设与砌块查货 · 本地 RDKit 实时 SMILES 枚举 &amp; SDF 导出</p>
+      <p><span id="subtitleCount">…</span> 组等排体全库（含 20 组理论化学/药化原创）· 按问题索引 · 3D 出口向量叠合 · 场景预设与砌块查货 · 本地 RDKit 实时 SMILES 枚举 &amp; SDF 导出</p>
     </div>
     <div class="header-stats" id="headerStats"></div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" data-tab="explorer">📚 等排体速查库</button>
+    <button class="tab-btn active" data-tab="liability">⚠️ 按问题查</button>
+    <button class="tab-btn" data-tab="explorer">📚 等排体速查库</button>
     <button class="tab-btn" data-tab="matrix">🎯 优化目标决策矩阵</button>
     <button class="tab-btn" data-tab="lead">⚡ 先导分子实时枚举 &amp; SDF</button>
   </div>
@@ -676,7 +721,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <main>
   <!-- TAB 1: Explorer -->
-  <section id="tab-explorer" class="tab-panel active">
+  <section id="tab-liability" class="tab-panel active">
+    <div class="lia-intro">
+      <h2>你的分子怎么了？</h2>
+      <p>
+        这个库原本按官能团分类归档 —— 那是<strong>收东西</strong>的顺序，不是<strong>找东西</strong>的顺序。
+        没有人会先想到「我需要一个羧酸等排体」；想到的是「这玩意儿四分钟就清光了」、
+        「logD 4.2 下不来」、「三个稠合芳环，什么都不溶」。官能团是你<em>愿意改</em>的东西，
+        不是你<em>要查</em>的东西。
+      </p>
+      <p class="lia-warn">
+        每一项下面，每一行都标了<strong>凭什么挂在这儿</strong>，而且这个等级是<strong>推导出来的、不是手写的</strong>：
+        <span class="g-measured">实测</span>＝它引的论文里有这一项的实测数字；
+        <span class="g-computed">本库可复算</span>＝本库自己的 RDKit 差值支持它、方向也对、谁都能重算；
+        <span class="g-claimed">仅为声称</span>＝只有作者写的「优化目标」这么说。
+        排序永远是实测在前。<strong>八项里有五项本库根本算不了</strong>，那五项会直说。
+      </p>
+    </div>
+    <div class="lia-grid" id="liabilityGrid"></div>
+    <div id="liabilityDetail"></div>
+  </section>
+
+  <section id="tab-explorer" class="tab-panel">
     <!-- Upgrade B: One-Click MedChem Scenario Presets + Team Notes Sync -->
     <div class="preset-bar">
       <span style="font-size:12px;font-weight:700;color:#475569;">快捷场景预设：</span>
@@ -1010,6 +1076,107 @@ function initTabs() {
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
   });
+}
+
+/* The rest of this file interpolates KB text straight into innerHTML. That has
+   held because every string is authored in this repository, but the liability
+   index also prints row names next to grades, so it escapes. */
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ===== Liability index: enter with the problem, not the functional group ===== */
+const GRADE_META = {
+  measured: { cls: 'g-measured', label: '实测',
+              blurb: '它引的那篇论文里，有这一项的实测数字。' },
+  computed: { cls: 'g-computed', label: '本库可复算',
+              blurb: '本库自己的 RDKit 差值支持它、方向也对，谁都能从 SMILES 重算一遍。' },
+  claimed:  { cls: 'g-claimed',  label: '仅为声称',
+              blurb: '只有写这一行的人填的「优化目标」这么说。没有实测，本库也算不了。' },
+};
+
+function goToRow(rowId) {
+  document.querySelector('.tab-btn[data-tab="explorer"]').click();
+  const box = document.getElementById('searchInput');
+  box.value = rowId;
+  state.search = rowId.toLowerCase();
+  renderCards();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function liaRowCard(r) {
+  const item = HUB_DATA.kb.find(x => x.id === r.id);
+  if (!item) return '';
+  const conf = r.conflict
+    ? `<div class="rconf">⚠ ${esc(r.conflict)}</div>` : '';
+  const why = r.why && r.grade === 'computed'
+    ? `<div class="rwhy">${esc(r.why)}</div>` : '';
+  return `<div class="lia-row${r.conflict ? ' conflict' : ''}" data-go="${r.id}">
+    <div class="rid">${r.id} · ${item.evidence_tier} 级</div>
+    <div class="rnm">${esc(item.original_name)} → ${esc(item.replacement_name)}</div>
+    ${why}${conf}
+  </div>`;
+}
+
+function renderLiabilityGrid() {
+  const host = document.getElementById('liabilityGrid');
+  host.innerHTML = HUB_DATA.liabilities.map(l => {
+    const c = l.counts;
+    const bars = [
+      c.measured ? `<span class="g-measured">实测 ${c.measured}</span>` : '',
+      c.computed ? `<span class="g-computed">可复算 ${c.computed}</span>` : '',
+      c.claimed  ? `<span class="g-claimed">声称 ${c.claimed}</span>`   : '',
+    ].filter(Boolean).join('');
+    const nocalc = l.not_a_property
+      ? '<div class="lia-nocalc">⚠ 这不是分子的性质 —— 本库无任何专利数据</div>'
+      : (!l.computable && !c.measured
+          ? '<div class="lia-nocalc">⚠ 本库既算不了、也没有实测</div>'
+          : (!l.computable ? '<div class="lia-nocalc">⚠ 本库算不了这一项，只有实测档可信</div>' : ''));
+    return `<div class="lia-card" data-lia="${l.id}">
+      <h3>${esc(l.name)}</h3>
+      <div class="arrives">${esc(l.arrives_as)}</div>
+      <div class="lia-bars">${bars}</div>
+      ${nocalc}
+    </div>`;
+  }).join('');
+  host.querySelectorAll('[data-lia]').forEach(el =>
+    el.addEventListener('click', () => renderLiabilityDetail(el.dataset.lia)));
+}
+
+function renderLiabilityDetail(liaId) {
+  const l = HUB_DATA.liabilities.find(x => x.id === liaId);
+  document.querySelectorAll('.lia-card').forEach(c =>
+    c.classList.toggle('sel', c.dataset.lia === liaId));
+
+  const groups = { measured: [], computed: [], claimed: [] };
+  l.rows.forEach(r => groups[r.grade].push(r));
+
+  let body = '';
+  ['measured', 'computed'].forEach(g => {
+    if (!groups[g].length) return;
+    const m = GRADE_META[g];
+    body += `<div class="lia-bucket-h"><span class="${m.cls}">${m.label} ${groups[g].length}</span>
+               <span style="font-weight:500;color:#64748b;font-size:12.8px">${m.blurb}</span></div>
+             <div class="lia-rows">${groups[g].map(liaRowCard).join('')}</div>`;
+  });
+  if (groups.claimed.length) {
+    const m = GRADE_META.claimed;
+    body += `<details class="lia-more"><summary>${m.label}：还有 ${groups.claimed.length} 行 —— ${m.blurb}（点开）</summary>
+      <div class="lia-rows" style="margin-top:10px">${groups.claimed.map(liaRowCard).join('')}</div></details>`;
+  }
+  if (!l.rows.length) body = '<p style="color:#64748b">本库这一项下没有任何行。</p>';
+
+  document.getElementById('liabilityDetail').innerHTML = `<div class="lia-detail">
+    <h3 style="margin:0 0 4px;font-size:19px">${esc(l.name)}</h3>
+    <p style="color:#64748b;font-size:13.4px;margin:0 0 14px">${esc(l.arrives_as)}</p>
+    <div class="caveat">${l.caveat.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</div>
+    ${body}
+  </div>`;
+  document.querySelectorAll('#liabilityDetail [data-go]').forEach(el =>
+    el.addEventListener('click', () => goToRow(el.dataset.go)));
+  document.getElementById('liabilityDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderTierPills() {
@@ -1860,6 +2027,10 @@ document.getElementById('modal3d').addEventListener('click', e => {
 
 // Boot
 initTabs();
+// The subtitle used to hard-code "176 组" and was 38 rows out of date by the
+// time anyone noticed. It now reads the shipped data.
+document.getElementById('subtitleCount').textContent = HUB_DATA.kb.length;
+renderLiabilityGrid();
 renderHeaderStats(null);
 renderTierPills();
 renderFilters();
