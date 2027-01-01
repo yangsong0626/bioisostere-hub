@@ -26,6 +26,13 @@ def build_3d_data(frag_smiles: str) -> dict:
             dummy_info.append((atom.GetIdx(), atom.GetIsotope()))
             atom.SetAtomicNum(6)
             atom.SetIsotope(0)
+            # Bracketed dummies ([1*], [2*]) carry noImplicit=True, so without
+            # this the cap embeds as a bare carbon radical: AddHs gives it no
+            # hydrogens, MMFF94 cannot type it, and the exit-vector geometry is
+            # measured on the wrong species. Same bug as cap_fragment() in
+            # build_hub.py -- see the comment there.
+            atom.SetNoImplicit(False)
+            atom.SetNumExplicitHs(0)
     # Sort so [1*] comes before [2*]
     dummy_info.sort(key=lambda x: x[1])
     dummy_idxs = [x[0] for x in dummy_info]

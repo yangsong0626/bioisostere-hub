@@ -6,10 +6,19 @@ Includes:
 - C: Zero-dependency Interactive 3D Exit-Vector Alignment Canvas Viewer for all 163 bioisosteres
 """
 
+import json
 from pathlib import Path
 
-BASE_DIR = Path("/Users/songyang/.gemini/antigravity/scratch/bioisostere-hub")
-hub_json = (BASE_DIR / "hub_data.json").read_text(encoding="utf-8")
+from references import NARRATIVE_DISCLAIMER, TIERS
+
+# Outputs land next to this script, inside the repo, so a fresh clone rebuilds.
+BASE_DIR = Path(__file__).resolve().parent
+_hub_path = BASE_DIR / "hub_data.json"
+if not _hub_path.exists():
+    raise SystemExit("hub_data.json is missing — run `python3 build_hub.py` first.")
+hub_json = _hub_path.read_text(encoding="utf-8")
+TIERS_JSON = json.dumps(TIERS, ensure_ascii=False)
+NARRATIVE_DISCLAIMER_JS = json.dumps(NARRATIVE_DISCLAIMER, ensure_ascii=False)
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -338,6 +347,112 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: #881337;
     border-radius: 0 6px 6px 0;
   }
+
+  /* --- Evidence layer: computed facts must not look like asserted ones --- */
+  .drug-strip {
+    margin: 10px 0 4px;
+    padding: 10px 12px;
+    background: #fffdf5;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+  }
+  .drug-strip-head { font-size: 12px; color: #92400e; margin-bottom: 8px; }
+  .drug-strip-head .key { margin-left: 10px; font-weight: 600; white-space: nowrap; }
+  .drug-strip-head .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+                         margin-right: 3px; vertical-align: baseline; }
+  .sw-carrier { background: #fdcc54; }
+  .sw-parent  { background: #9ec7fd; }
+  .drug-role { font-size: 10px; color: #6b7280; }
+  .drug-card.role-parent { border-color: #dbeafe; background: #fbfdff; }
+  .drug-strip-note { display: block; color: #a16207; font-size: 11px; margin-top: 2px; font-weight: 400; }
+  .drug-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .drug-card {
+    margin: 0;
+    background: #fff;
+    border: 1px solid #fef3c7;
+    border-radius: 6px;
+    padding: 4px 6px 2px;
+    flex: 0 1 auto;
+  }
+  .drug-card svg { display: block; max-width: 100%; height: auto; }
+  .drug-card figcaption {
+    display: flex; align-items: baseline; gap: 6px; justify-content: center;
+    font-size: 11px; padding: 2px 0 4px;
+  }
+  .drug-name { font-weight: 700; color: #1f2937; }
+  .drug-id { color: #2563eb; text-decoration: none; font-family: ui-monospace, monospace; }
+  .drug-id:hover { text-decoration: underline; }
+
+  .narrative-group {
+    border: 1px dashed #cbd5e1;
+    border-radius: 7px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #fcfcfd;
+  }
+  .narrative-head {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #92400e;
+    background: #fffbeb;
+    border-radius: 4px;
+    padding: 3px 6px;
+    cursor: help;
+  }
+  .tier-badge {
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 4px;
+    padding: 2px 6px;
+    letter-spacing: .02em;
+    cursor: help;
+    white-space: nowrap;
+  }
+  .tier-A { background: #dcfce7; color: #15803d; }
+  .tier-B { background: #e0f2fe; color: #0369a1; }
+  .tier-C { background: #fef3c7; color: #b45309; }
+  .tier-D { background: #ede9fe; color: #7c3aed; }
+  .evidence-box {
+    border: 1px solid var(--border);
+    border-left-width: 3px;
+    border-radius: 0 7px 7px 0;
+    padding: 6px 9px;
+    font-size: 11px;
+    color: #475569;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #f8fafc;
+  }
+  .evidence-A { border-left-color: #15803d; }
+  .evidence-B { border-left-color: #0369a1; }
+  .evidence-C { border-left-color: #b45309; background: #fffbeb; }
+  .evidence-D { border-left-color: #7c3aed; background: #faf5ff; }
+  .evidence-head { display: flex; align-items: center; gap: 6px; }
+  .evidence-label { font-size: 10.5px; font-weight: 700; color: #334155; }
+  .cite-row { display: flex; flex-direction: column; gap: 1px; }
+  .cite-row a { color: #1d4ed8; text-decoration: none; font-weight: 600; font-size: 11px; }
+  .cite-row a:hover { text-decoration: underline; }
+  .cite-title { font-size: 10.2px; color: #64748b; line-height: 1.35; }
+  .cite-none { font-style: italic; color: #92400e; }
+  .evidence-note {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #475569;
+    border-top: 1px dotted #cbd5e1;
+    padding-top: 4px;
+  }
+  .tier-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: #475569;
+    padding: 8px 2px 0;
+  }
+  .tier-legend > span { display: flex; align-items: center; gap: 4px; }
   .note-drawer {
     margin-top: 4px;
     background: #f0fdf4;
@@ -404,6 +519,50 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   /* Matrix Table */
   .matrix-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+
+  /* ---- liability index ---- */
+  .lia-intro { max-width: 1000px; margin: 0 auto 22px; }
+  .lia-intro h2 { font-size: 26px; margin: 0 0 10px; letter-spacing: -0.4px; }
+  .lia-intro p { color: #475569; font-size: 14.4px; line-height: 1.75; margin: 0 0 10px; }
+  .lia-warn { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+              padding: 12px 15px; font-size: 13.4px !important; color: #78350f !important; }
+  .g-measured { background:#dcfce7; color:#14532d; border:1px solid #86efac;
+                border-radius:5px; padding:1px 6px; font-weight:700; font-size:12.2px; }
+  .g-computed { background:#dbeafe; color:#1e3a8a; border:1px solid #93c5fd;
+                border-radius:5px; padding:1px 6px; font-weight:700; font-size:12.2px; }
+  .g-claimed  { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;
+                border-radius:5px; padding:1px 6px; font-weight:700; font-size:12.2px; }
+  .lia-grid { max-width: 1440px; margin: 0 auto; display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .lia-card { background: var(--surface); border: 1px solid var(--border);
+              border-radius: var(--radius); padding: 17px 19px; box-shadow: var(--shadow);
+              cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .lia-card:hover { transform: translateY(-2px); border-color: #94a3b8;
+                    box-shadow: 0 6px 20px rgba(15,23,42,.10); }
+  .lia-card.sel { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+  .lia-card h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .lia-card .arrives { color: #64748b; font-size: 12.8px; line-height: 1.6; margin-bottom: 11px; }
+  .lia-bars { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .lia-nocalc { margin-top: 10px; font-size: 12px; color: #b45309; font-weight: 700; }
+  .lia-detail { max-width: 1440px; margin: 22px auto 0; background: var(--surface);
+                border: 1px solid var(--border); border-radius: var(--radius);
+                padding: 20px 22px; box-shadow: var(--shadow); }
+  .lia-detail .caveat { background:#fff7ed; border-left:4px solid #fb923c;
+                        padding:12px 15px; border-radius:0 8px 8px 0; color:#7c2d12;
+                        font-size:13.2px; line-height:1.72; margin-bottom: 18px; }
+  .lia-bucket-h { font-size:14.4px; font-weight:800; margin:18px 0 9px;
+                  display:flex; align-items:center; gap:9px; }
+  .lia-rows { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:9px; }
+  .lia-row { border:1px solid var(--border); border-radius:9px; padding:10px 12px;
+             font-size:13px; cursor:pointer; background:#fff; }
+  .lia-row:hover { border-color:#94a3b8; background:#f8fafc; }
+  .lia-row .rid { font-family: var(--mono); font-size:11.4px; color:#64748b; }
+  .lia-row .rnm { font-weight:700; margin:2px 0 3px; }
+  .lia-row .rwhy { color:#475569; font-size:12px; font-family: var(--mono); }
+  .lia-row.conflict { border-color:#f87171; background:#fef2f2; }
+  .lia-row .rconf { color:#b91c1c; font-size:12px; margin-top:4px; font-weight:600; }
+  .lia-more { margin-top:10px; }
+  .lia-more summary { cursor:pointer; color:#475569; font-size:13px; font-weight:700; }
   table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.data-table th { background: #f1f5f9; text-align: left; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid var(--border); }
   table.data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -548,12 +707,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="header-top">
     <div class="brand">
       <h1>🧪 药化生物电子等排体工作台 v2.0 · Bioisostere Hub</h1>
-      <p>176 组等排体全库（含 20 组理论化学/药化原创）· 3D 出口向量叠合 · 场景预设与砌块查货 · 本地 RDKit 实时 SMILES 枚举 &amp; SDF 导出</p>
+      <p><span id="subtitleCount">…</span> 组等排体全库（含 20 组理论化学/药化原创）· 按问题索引 · 3D 出口向量叠合 · 场景预设与砌块查货 · 本地 RDKit 实时 SMILES 枚举 &amp; SDF 导出</p>
     </div>
     <div class="header-stats" id="headerStats"></div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" data-tab="explorer">📚 等排体速查库</button>
+    <button class="tab-btn active" data-tab="liability">⚠️ 按问题查</button>
+    <button class="tab-btn" data-tab="explorer">📚 等排体速查库</button>
     <button class="tab-btn" data-tab="matrix">🎯 优化目标决策矩阵</button>
     <button class="tab-btn" data-tab="lead">⚡ 先导分子实时枚举 &amp; SDF</button>
   </div>
@@ -561,7 +721,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <main>
   <!-- TAB 1: Explorer -->
-  <section id="tab-explorer" class="tab-panel active">
+  <section id="tab-liability" class="tab-panel active">
+    <div class="lia-intro">
+      <h2>你的分子怎么了？</h2>
+      <p>
+        这个库原本按官能团分类归档 —— 那是<strong>收东西</strong>的顺序，不是<strong>找东西</strong>的顺序。
+        没有人会先想到「我需要一个羧酸等排体」；想到的是「这玩意儿四分钟就清光了」、
+        「logD 4.2 下不来」、「三个稠合芳环，什么都不溶」。官能团是你<em>愿意改</em>的东西，
+        不是你<em>要查</em>的东西。
+      </p>
+      <p class="lia-warn">
+        每一项下面，每一行都标了<strong>凭什么挂在这儿</strong>，而且这个等级是<strong>推导出来的、不是手写的</strong>：
+        <span class="g-measured">实测</span>＝它引的论文里有这一项的实测数字；
+        <span class="g-computed">本库可复算</span>＝本库自己的 RDKit 差值支持它、方向也对、谁都能重算；
+        <span class="g-claimed">仅为声称</span>＝只有作者写的「优化目标」这么说。
+        排序永远是实测在前。<strong>八项里有五项本库根本算不了</strong>，那五项会直说。
+      </p>
+    </div>
+    <div class="lia-grid" id="liabilityGrid"></div>
+    <div id="liabilityDetail"></div>
+  </section>
+
+  <section id="tab-explorer" class="tab-panel">
     <!-- Upgrade B: One-Click MedChem Scenario Presets + Team Notes Sync -->
     <div class="preset-bar">
       <span style="font-size:12px;font-weight:700;color:#475569;">快捷场景预设：</span>
@@ -585,6 +766,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <input id="searchInput" class="search-input" type="text" placeholder="搜索名称、SMILES、文献作者/期刊、经典药物或团队笔记（如 Mykhailiuk、Nature、BCHep、磷酸）..." />
         <span class="pill" id="frontierToggle" style="border-color:#f59e0b;color:#b45309;background:#fffbeb;">🔥 前沿文献</span>
         <span class="pill" id="denovoToggle" style="border-color:#8b5cf6;color:#6d28d9;background:#f5f3ff;">💡 AI原创提案</span>
+        <span id="tierPills" style="display:contents;"></span>
         <select id="sortSelect" class="sort-select">
           <option value="default">排序：默认分组</option>
           <option value="clogp_asc">ΔcLogP 从低到高（降脂优先）</option>
@@ -706,6 +888,65 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <script>
 const HUB_DATA = __HUB_DATA_JSON__;
+const TIERS = __TIERS_JSON__;
+const NARRATIVE_DISCLAIMER = __NARRATIVE_DISCLAIMER__;
+
+/* --- Evidence layer -------------------------------------------------------
+   Every A/B citation below was resolved from a DOI against Crossref by
+   verify_refs.py. Nothing bibliographic is hand-typed in this repo. Tier C
+   means the original citation could not be reproduced -- go check it yourself
+   before you put the molecule in a deck. */
+function renderCaseStructures(item) {
+  const list = item.case_structures || [];
+  if (!list.length) return '';
+  const cards = list.map(d => `
+    <figure class="drug-card role-${d.role}">
+      <div class="drug-pic">${d.svg}</div>
+      <figcaption>
+        <span class="drug-name">${d.name}</span>
+        <a class="drug-id" href="https://www.ebi.ac.uk/chembl/compound_report_card/${d.chembl_id}/"
+           target="_blank" rel="noopener" title="在 ChEMBL 查看该化合物">${d.chembl_id}</a>
+        <span class="drug-role">${d.role === 'carrier' ? '含等排体' : '母体 · 含原基团'}</span>
+      </figcaption>
+    </figure>`).join('');
+  const hasParent = list.some(d => d.role === 'parent');
+  return `
+    <div class="drug-strip">
+      <div class="drug-strip-head">案例药物结构
+        <span class="key"><i class="sw sw-carrier"></i>本行等排体</span>
+        ${hasParent ? '<span class="key"><i class="sw sw-parent"></i>被替换掉的原基团</span>' : ''}
+        <span class="drug-strip-note">结构取自 ChEMBL，高亮由 RDKit 子结构匹配确定。
+          案例里提到、但两个基团都不含的药不会画在这里——那种关联结构不支持。</span>
+      </div>
+      <div class="drug-row">${cards}</div>
+    </div>`;
+}
+
+function tierBadge(tier) {
+  const t = TIERS[tier];
+  if (!t) return '';
+  return `<span class="tier-badge tier-${tier}" title="${t.label}：${t.desc}">证据 ${tier}</span>`;
+}
+
+function renderEvidence(item) {
+  const t = TIERS[item.evidence_tier] || {};
+  const cites = (item.citations || []);
+  const links = cites.length
+    ? cites.map(c => `<div class="cite-row"><a href="${c.url}" target="_blank" rel="noopener">${c.citation}</a>`
+        + `<span class="cite-title">${c.title}</span></div>`).join('')
+    : '<div class="cite-row cite-none">本库未锚定到可复核的一手文献</div>';
+  const note = item.evidence_note
+    ? `<div class="evidence-note">${item.evidence_note}</div>` : '';
+  return `
+    <div class="evidence-box evidence-${item.evidence_tier}">
+      <div class="evidence-head">
+        ${tierBadge(item.evidence_tier)}
+        <span class="evidence-label">${t.label || ''}</span>
+      </div>
+      ${links}
+      ${note}
+    </div>`;
+}
 
 const STORAGE_KEY = 'bioisostere_hub_team_state_v2';
 function loadTeamState() {
@@ -728,6 +969,7 @@ const state = {
   sort: 'default',
   frontierOnly: false,
   denovoOnly: false,
+  tiers: new Set(),
   compareIds: [],
   openNoteIds: new Set(),
   activeLeadKey: HUB_DATA.demos[0].key,
@@ -797,6 +1039,8 @@ async function checkLocalEngine() {
 function renderHeaderStats(rdkitVer) {
   const frontierCnt = HUB_DATA.kb.filter(x => x.is_frontier).length;
   const denovoCnt = HUB_DATA.kb.filter(x => x.is_denovo).length;
+  const tierCnt = { A: 0, B: 0, C: 0, D: 0 };
+  HUB_DATA.kb.forEach(x => { if (tierCnt[x.evidence_tier] !== undefined) tierCnt[x.evidence_tier]++; });
   const engHtml = state.engineOnline
     ? `<span class="engine-pill engine-online">🟢 RDKit ${rdkitVer} 实时引擎在线</span>`
     : `<span class="engine-pill engine-offline">⚪ 离线模式（可启动 server.py 实时枚举）</span>`;
@@ -804,6 +1048,7 @@ function renderHeaderStats(rdkitVer) {
     <span class="stat-pill">收录：${HUB_DATA.kb.length} 组（16 大类）</span>
     <span class="stat-pill">🔥 前沿：${frontierCnt}</span>
     <span class="stat-pill">💡 AI原创：${denovoCnt}</span>
+    <span class="stat-pill" title="A 一手文献 / B 综述锚定 / C 存疑 / D 概念提案">证据 A${tierCnt.A} · B${tierCnt.B} · C${tierCnt.C} · D${tierCnt.D}</span>
     ${engHtml}
   `;
   document.getElementById('frontierToggle').textContent = `🔥 前沿文献 (${frontierCnt})`;
@@ -829,6 +1074,129 @@ function initTabs() {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+}
+
+/* The rest of this file interpolates KB text straight into innerHTML. That has
+   held because every string is authored in this repository, but the liability
+   index also prints row names next to grades, so it escapes. */
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ===== Liability index: enter with the problem, not the functional group ===== */
+const GRADE_META = {
+  measured: { cls: 'g-measured', label: '实测',
+              blurb: '它引的那篇论文里，有这一项的实测数字。' },
+  computed: { cls: 'g-computed', label: '本库可复算',
+              blurb: '本库自己的 RDKit 差值支持它、方向也对，谁都能从 SMILES 重算一遍。' },
+  claimed:  { cls: 'g-claimed',  label: '仅为声称',
+              blurb: '只有写这一行的人填的「优化目标」这么说。没有实测，本库也算不了。' },
+};
+
+function goToRow(rowId) {
+  document.querySelector('.tab-btn[data-tab="explorer"]').click();
+  const box = document.getElementById('searchInput');
+  box.value = rowId;
+  state.search = rowId.toLowerCase();
+  renderCards();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function liaRowCard(r) {
+  const item = HUB_DATA.kb.find(x => x.id === r.id);
+  if (!item) return '';
+  const conf = r.conflict
+    ? `<div class="rconf">⚠ ${esc(r.conflict)}</div>` : '';
+  const why = r.why && r.grade === 'computed'
+    ? `<div class="rwhy">${esc(r.why)}</div>` : '';
+  return `<div class="lia-row${r.conflict ? ' conflict' : ''}" data-go="${r.id}">
+    <div class="rid">${r.id} · ${item.evidence_tier} 级</div>
+    <div class="rnm">${esc(item.original_name)} → ${esc(item.replacement_name)}</div>
+    ${why}${conf}
+  </div>`;
+}
+
+function renderLiabilityGrid() {
+  const host = document.getElementById('liabilityGrid');
+  host.innerHTML = HUB_DATA.liabilities.map(l => {
+    const c = l.counts;
+    const bars = [
+      c.measured ? `<span class="g-measured">实测 ${c.measured}</span>` : '',
+      c.computed ? `<span class="g-computed">可复算 ${c.computed}</span>` : '',
+      c.claimed  ? `<span class="g-claimed">声称 ${c.claimed}</span>`   : '',
+    ].filter(Boolean).join('');
+    const nocalc = l.not_a_property
+      ? '<div class="lia-nocalc">⚠ 这不是分子的性质 —— 本库无任何专利数据</div>'
+      : (!l.computable && !c.measured
+          ? '<div class="lia-nocalc">⚠ 本库既算不了、也没有实测</div>'
+          : (!l.computable ? '<div class="lia-nocalc">⚠ 本库算不了这一项，只有实测档可信</div>' : ''));
+    return `<div class="lia-card" data-lia="${l.id}">
+      <h3>${esc(l.name)}</h3>
+      <div class="arrives">${esc(l.arrives_as)}</div>
+      <div class="lia-bars">${bars}</div>
+      ${nocalc}
+    </div>`;
+  }).join('');
+  host.querySelectorAll('[data-lia]').forEach(el =>
+    el.addEventListener('click', () => renderLiabilityDetail(el.dataset.lia)));
+}
+
+function renderLiabilityDetail(liaId) {
+  const l = HUB_DATA.liabilities.find(x => x.id === liaId);
+  document.querySelectorAll('.lia-card').forEach(c =>
+    c.classList.toggle('sel', c.dataset.lia === liaId));
+
+  const groups = { measured: [], computed: [], claimed: [] };
+  l.rows.forEach(r => groups[r.grade].push(r));
+
+  let body = '';
+  ['measured', 'computed'].forEach(g => {
+    if (!groups[g].length) return;
+    const m = GRADE_META[g];
+    body += `<div class="lia-bucket-h"><span class="${m.cls}">${m.label} ${groups[g].length}</span>
+               <span style="font-weight:500;color:#64748b;font-size:12.8px">${m.blurb}</span></div>
+             <div class="lia-rows">${groups[g].map(liaRowCard).join('')}</div>`;
+  });
+  if (groups.claimed.length) {
+    const m = GRADE_META.claimed;
+    body += `<details class="lia-more"><summary>${m.label}：还有 ${groups.claimed.length} 行 —— ${m.blurb}（点开）</summary>
+      <div class="lia-rows" style="margin-top:10px">${groups.claimed.map(liaRowCard).join('')}</div></details>`;
+  }
+  if (!l.rows.length) body = '<p style="color:#64748b">本库这一项下没有任何行。</p>';
+
+  document.getElementById('liabilityDetail').innerHTML = `<div class="lia-detail">
+    <h3 style="margin:0 0 4px;font-size:19px">${esc(l.name)}</h3>
+    <p style="color:#64748b;font-size:13.4px;margin:0 0 14px">${esc(l.arrives_as)}</p>
+    <div class="caveat">${l.caveat.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</div>
+    ${body}
+  </div>`;
+  document.querySelectorAll('#liabilityDetail [data-go]').forEach(el =>
+    el.addEventListener('click', () => goToRow(el.dataset.go)));
+  document.getElementById('liabilityDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderTierPills() {
+  const counts = {};
+  HUB_DATA.kb.forEach(x => { counts[x.evidence_tier] = (counts[x.evidence_tier] || 0) + 1; });
+  const host = document.getElementById('tierPills');
+  host.innerHTML = Object.keys(TIERS)
+    .filter(t => counts[t])          // never offer a filter that returns nothing
+    .map(t => {
+      const c = TIERS[t].color;
+      return `<span class="pill tier-pill" data-tier="${t}" title="${TIERS[t].desc}"`
+           + ` style="border-color:${c};color:${c};">证据 ${t} ${TIERS[t].label} (${counts[t]})</span>`;
+    }).join('');
+  host.querySelectorAll('.tier-pill').forEach(el => {
+    el.addEventListener('click', () => {
+      const t = el.dataset.tier;
+      if (state.tiers.has(t)) state.tiers.delete(t); else state.tiers.add(t);
+      el.style.filter = state.tiers.has(t) ? 'brightness(0.86) saturate(1.5)' : '';
+      el.style.fontWeight = state.tiers.has(t) ? '800' : '';
+      renderCards();
     });
   });
 }
@@ -880,6 +1248,7 @@ function getFilteredKB() {
     if (!matchesPreset(item)) return false;
     if (state.frontierOnly && !item.is_frontier) return false;
     if (state.denovoOnly && !item.is_denovo) return false;
+    if (state.tiers.size && !state.tiers.has(item.evidence_tier)) return false;
     if (state.category !== 'ALL' && item.category !== state.category) return false;
     for (const g of state.goals) {
       if (!item.goals.includes(g)) return false;
@@ -890,7 +1259,8 @@ function getFilteredKB() {
         item.id, item.category, item.original_name, item.replacement_name,
         item.original_smiles, item.replacement_smiles, item.pros, item.cons,
         item.success_case || '', item.failure_case || '', item.drug_case || '',
-        item.pka_note, item.exit_vector, item.reference || '', note, ...item.goals
+        item.pka_note, item.exit_vector, item.reference || '', item.doi || '',
+        item.evidence_tier || '', note, ...item.goals
       ].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
@@ -939,6 +1309,7 @@ function renderCards() {
             <span class="cat-tag">${item.category}</span>
             ${item.is_frontier ? '<span class="sa-tag" style="background:#fef3c7;color:#b45309;">🔥 前沿</span>' : ''}
             ${item.is_denovo ? '<span class="sa-tag" style="background:#ede9fe;color:#6d28d9;">💡 AI原创</span>' : ''}
+            ${tierBadge(item.evidence_tier)}
             <span class="sa-tag sa-${item.sa_difficulty}">合成：${item.sa_difficulty}</span>
           </div>
           <div class="card-head-right">
@@ -979,11 +1350,15 @@ function renderCards() {
           <div class="goal-tags">${item.goals.map(g => `<span class="goal-chip">${g}</span>`).join('')}</div>
           <div class="meta-line"><strong>pKa：</strong>${item.pka_note}</div>
           <div class="meta-line"><strong>3D 出口向量：</strong>${item.exit_vector}</div>
-          <div class="tradeoff-box pros-box"><strong>优势：</strong>${item.pros}</div>
-          <div class="tradeoff-box cons-box"><strong>风险 / Trade-off：</strong>${item.cons}</div>
-          <div class="case-success"><strong>✅ 成功案例：</strong>${item.success_case || item.drug_case}</div>
-          <div class="case-failure"><strong>❌ 失败 / 失灵案例：</strong>${item.failure_case || item.cons}</div>
-          <div style="font-size:11px;color:#64748b;padding:0 2px;"><strong>📚 文献出处：</strong>${item.reference || '经典药化文献'}</div>
+          <div class="narrative-group">
+            <div class="narrative-head" title="${NARRATIVE_DISCLAIMER}">⚠️ 以下为模型生成的叙述，未逐条核对文献 —— 当假设读，别当数据引</div>
+            <div class="tradeoff-box pros-box"><strong>优势：</strong>${item.pros}</div>
+            <div class="tradeoff-box cons-box"><strong>风险 / Trade-off：</strong>${item.cons}</div>
+            <div class="case-success"><strong>✅ 成功案例：</strong>${item.success_case || item.drug_case}</div>
+            ${renderCaseStructures(item)}
+            <div class="case-failure"><strong>❌ 失败 / 失灵案例：</strong>${item.failure_case || item.cons}</div>
+          </div>
+          ${renderEvidence(item)}
           ${noteOpen || hasNote ? `
             <div class="note-drawer">
               <div style="font-size:11.5px;font-weight:700;color:#065f46;margin-bottom:4px;">📝 团队内部 SAR 笔记（自动保存至本地）</div>
@@ -1292,7 +1667,8 @@ function openCompareModal() {
     ['风险 / Trade-off', x => x.cons],
     ['✅ 成功案例', x => `<span style="color:#14532d">${x.success_case || x.drug_case}</span>`],
     ['❌ 失败 / 失灵案例', x => `<span style="color:#881337">${x.failure_case || x.cons}</span>`],
-    ['文献出处', x => x.reference || '经典药化文献'],
+    ['证据等级', x => `${x.evidence_tier} · ${(TIERS[x.evidence_tier] || {}).label || ''}`],
+    ['文献出处（DOI 已核）', x => x.reference || '—（本库未锚定可复核文献）'],
   ];
   document.getElementById('compareModalBody').innerHTML = `
     <table class="data-table">
@@ -1564,6 +1940,8 @@ document.getElementById('sortSelect').addEventListener('change', e => { state.so
 document.getElementById('resetFiltersBtn').addEventListener('click', () => {
   state.category = 'ALL'; state.goals.clear(); state.preset = null; state.search = '';
   state.sort = 'default'; state.frontierOnly = false; state.denovoOnly = false;
+  state.tiers.clear();
+  document.querySelectorAll('.tier-pill').forEach(el => { el.style.filter = ''; el.style.fontWeight = ''; });
   syncPresetChips(); syncSpecialToggles();
   document.getElementById('searchInput').value = '';
   document.getElementById('sortSelect').value = 'default';
@@ -1572,7 +1950,7 @@ document.getElementById('resetFiltersBtn').addEventListener('click', () => {
 
 document.getElementById('exportFilteredKbBtn').addEventListener('click', () => {
   const list = getFilteredKB();
-  const headers = ['id', 'category', 'original_name', 'original_smiles', 'replacement_name', 'replacement_smiles', 'delta_mw', 'delta_clogp', 'delta_tpsa', 'delta_hbd', 'delta_hba', 'delta_fsp3', 'sa_difficulty', 'pka_note', 'exit_vector', 'pros', 'cons', 'success_case', 'failure_case', 'reference'];
+  const headers = ['id', 'category', 'original_name', 'original_smiles', 'replacement_name', 'replacement_smiles', 'delta_mw', 'delta_clogp', 'delta_tpsa', 'delta_hbd', 'delta_hba', 'delta_fsp3', 'sa_difficulty', 'pka_note', 'exit_vector', 'pros', 'cons', 'success_case', 'failure_case', 'evidence_tier', 'doi', 'reference', 'evidence_note'];
   const lines = [headers.join(',')];
   list.forEach(item => lines.push(headers.map(h => `"${String(item[h] ?? '').replace(/"/g, '""')}"`).join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1649,7 +2027,12 @@ document.getElementById('modal3d').addEventListener('click', e => {
 
 // Boot
 initTabs();
+// The subtitle used to hard-code "176 组" and was 38 rows out of date by the
+// time anyone noticed. It now reads the shipped data.
+document.getElementById('subtitleCount').textContent = HUB_DATA.kb.length;
+renderLiabilityGrid();
 renderHeaderStats(null);
+renderTierPills();
 renderFilters();
 renderCards();
 renderMatrix();
@@ -1660,7 +2043,10 @@ checkLocalEngine();
 </html>
 """
 
-html = HTML_TEMPLATE.replace("__HUB_DATA_JSON__", hub_json)
+html = (HTML_TEMPLATE
+        .replace("__HUB_DATA_JSON__", hub_json)
+        .replace("__TIERS_JSON__", TIERS_JSON)
+        .replace("__NARRATIVE_DISCLAIMER__", NARRATIVE_DISCLAIMER_JS))
 out_path = BASE_DIR / "index.html"
 out_path.write_text(html, encoding="utf-8")
 print(f"Generated {out_path} ({out_path.stat().st_size / 1024:.1f} KB)")
